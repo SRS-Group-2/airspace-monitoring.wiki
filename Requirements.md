@@ -10,10 +10,11 @@ The system **should** have the following functionalities:
 1. present a dashboard to the users presenting the distance travelled and the CO2 emitted by planes in the italian air space in the last thirty days
 
 ## Analysis of requirements
+Required functionalities:
 1.
 2.
 3.
 4.
 
-Optional:
+Optional functionalities:
 1.
