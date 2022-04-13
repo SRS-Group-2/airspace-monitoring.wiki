@@ -7,14 +7,20 @@ The system to be created **must** have the following functionalities:
 4. present a dashboard to the users showing model, operator, registration country, registration number and number of passengers (if available) of a given plane
 
 The system **should** have the following functionalities:
-1. present a dashboard to the users presenting the distance travelled and the CO2 emitted by planes in the italian air space in the last thirty days
+1. present a dashboard to the users as per requirement 1., but with the possibility of exploring the data up to thirty days into the past
 
 ## Analysis of requirements
-Required functionalities:
-1.
-2.
-3.
-4.
+1. [Required+Optional] To satisfy this requirement it is necessary to compute the distance travelled by the planes in a given time frame. The CO2 emitted can simply be computed from the distance. The distance travelled by a plane in a given time frame can be obtained by getting all the positions (inside the italian air space) in which the plane has been detected in that time frame, then computing the difference between each two consecutive positions, then summing up all the differences. Every plane that enters the italian air space must be tracked, to get every position at which it is found.
+For the mandatory part of the requirement, this computation must be done in real time or near real time (with an adeguate resolution): older positions are excluded from the computation (for example: the ones older than six hours when considering the six hour representation, the ones older than one hour when considering the one hour representation and so on) and new ones are included. For example, having the positions (p1, t - 1h 5min), (p2, t - 1h), (p3, t - 5m), (p4, t) and the distance travelled in the previous hour d1 updated at time (t - 5m) and computed using p1, p2 and p3, the new distance travelled in the last hour at time t would be (d1 - |p2 - p1| + |p4 - p3|). The alternative to this calculation is to recompute the distance using all the relevant positions.
+For the optional part of the requirement, all the positions and their time of detection must be preserved for thirty days, allowing a batch computation to satisfy the user request of visualizing the metrics for a given time frame in the last thirty days. An alternative to conserve all positions would be to save the aggregated distance for the last hour every time it is computed: this would allow to show the historic data with an hour resolution.
+Data required: positions of the planes in the italian air space and time of detection of the positions
 
-Optional functionalities:
-1.
+2. To satisfy the requirement it is necessary to check all planes in the italian air space, focusing on when they are landing and taking off, and giving the user the possibility of seeing this data for a single airport. This also requires to show the user a list of all the italian airports. Alternatively, if possible data on the airports should be used, instead of inferring the airport data from the flights data.
+Data required: landing and taking off from every airport
+
+3. To satisfy the requirement, each plane must be tracked, showing its position on the map in real time.
+[Question] Only the current position could be shown, or the sequence of positions since the user has started listening (maybe relying on a local cache in the browser).
+Data required: positions of the planes
+
+4. To satisfy the requirement, data about each plane must be obtained and shown to the user
+Data required: model, operator, registration country, registration number and number of passengers
