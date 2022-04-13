@@ -3,7 +3,7 @@
 The system to be created **must** have the following functionalities:
 1. present a dashboard to the users showing the distance travelled by planes in the italian air space in the last hour, in the last six hours and in the last twenty-four hours. The CO2 emitted cumulatively by all the planes in these time periods must also be shown. The emitted CO2 can be a simple estimation, given an average of emissione per plane per unit of distance, or a more precise calculation, if enough data is publicly available
 2. present a dashboard to the users showing, for each italian airport, which planes are leaving and which planes are landing from that specific airport in real time
-3. present a dashboard to the users showing the route being followed by a plane chosen by the user in real time
+3. present a dashboard to the users showing the route being followed by a plane chosen by the user in real time. This service should also be offered in the form of a simple API, to allow custom clients access to the data
 4. present a dashboard to the users showing model, operator, registration country, registration number and number of passengers (if available) of a given plane
 
 The system **should** have the following functionalities:
@@ -18,7 +18,7 @@ Data required: positions of the planes in the italian air space and time of dete
 2. To satisfy the requirement it is necessary to check all planes in the italian air space, focusing on when they are landing and taking off, and giving the user the possibility of seeing this data for a single airport. This also requires to show the user a list of all the italian airports. Alternatively, if possible data on the airports should be used, instead of inferring the airport data from the flights data.
 Data required: landing and taking off from every airport
 
-3. To satisfy the requirement, each plane must be tracked, showing its position on the map in real time.
+3. To satisfy the requirement, each plane must be tracked, making its position available in real time on an endpoint. The dashboard should make use of this endpoint and show the position on a map
 [Question] Only the current position could be shown, or the sequence of positions since the user has started listening (maybe relying on a local cache in the browser).
 Data required: positions of the planes
 
