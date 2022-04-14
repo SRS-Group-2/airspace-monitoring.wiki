@@ -4,8 +4,8 @@
 1. Provide a stream of events filterable by (Italian) airport: 
     - takeoffs, 
     - landings.
-2. Provide a stream of coordinates of a specified airplane.
-3. Provide information regarding a specified airplane:
+2. Provide a stream of coordinates of a specified aircraft in Italian airspace.
+3. Provide information regarding a specified aircraft in Italian airspace:
     - registration country,
     - operator,
     - registration number,
@@ -16,7 +16,7 @@
 1. Show cumulative distance traveled by planes in the Italian airspace in the last: 1h, 6h, 24h.
 2. Show cumulative CO2 produced (estimated) by planes in the Italian airspace in the last: 1h, 6h, 24h.
 3. Show up to 30d history values of cumulative distance and cumulative CO2 emission statistics.
-4. Show a real-time list of events, filterable by Italian airport, regarding: Departures, Arrivals.
+4. Show a real-time list of events, filterable by Italian airport, regarding: departures, arrivals.
 5. Show real-time position and route of a user queried aircraft.
 6. Show details regarding a user queried aircraft:
     - registration country,
@@ -25,7 +25,7 @@
     - model,
     - number of passengers.
 
-
+## Old
 The system to be created **must** have the following functionalities:
 1. present a dashboard to the users showing the distance travelled by planes in the italian air space in the last hour, in the last six hours and in the last twenty-four hours. The CO2 emitted cumulatively by all the planes in these time periods must also be shown. The emitted CO2 can be a simple estimation, given an average of emission per plane per unit of distance, or a more precise calculation, if enough data is publicly available
 2. present a dashboard to the users showing, for each italian airport, which planes are leaving and which planes are landing from that specific airport in real time
