@@ -11,4 +11,4 @@ Looking at the overall picture of the DevSecOps process the main areas on which 
 - production environment
 
 ### Development environment
-- avoid the commit of secrets using Talisman
+- avoid the commit of secrets using Talisman (prepare config file and instructions for devs to follow)
