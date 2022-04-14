@@ -1,14 +1,16 @@
 # Explicit Requirements
 
 ### Service (API) requirements:
-1. Provide a stream of events involving Italian airports: Takeoffs, Landings
+1. Provide a stream of events filterable by (Italian) airport: 
+    - takeoffs, 
+    - landings
 2. Provide a stream of coordinates of a specified airplane
 3. Provide information regarding a specified airplane:
-  - Registration country,
-  - Operator,
-  - Registration number,
-  - Model,
-  - Number of passengers
+    - registration country,
+    - operator,
+    - registration number,
+    - model,
+    - number of passengers
 
 ### Dashboard requirements:
 
