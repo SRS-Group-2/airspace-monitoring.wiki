@@ -43,6 +43,9 @@
     - If history of coordinates is needed, how much history should be kept? All of it? only last h?
     - What aircrafts can be queried? Only active or past as well?
 
+### Requirement issues:
+- Haven't found open/free API to obtain number of passengers.
+
 ## Old
 The system to be created **must** have the following functionalities:
 1. present a dashboard to the users showing the distance travelled by planes in the italian air space in the last hour, in the last six hours and in the last twenty-four hours. The CO2 emitted cumulatively by all the planes in these time periods must also be shown. The emitted CO2 can be a simple estimation, given an average of emission per plane per unit of distance, or a more precise calculation, if enough data is publicly available
