@@ -16,5 +16,5 @@ https://github.com/Gio-R/flink-experiments
 https://www.easa.europa.eu/eaer/appendix
 
 ### CO2 Emission Calculation
-https://www.eci.ox.ac.uk/research/energy/downloads/jardine09-carboninflights.pdf
+https://www.eci.ox.ac.uk/research/energy/downloads/jardine09-carboninflights.pdf  
 https://en.wikipedia.org/wiki/Fuel_economy_in_aircraft
