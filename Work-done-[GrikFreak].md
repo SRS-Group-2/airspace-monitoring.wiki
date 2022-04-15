@@ -1,3 +1,3 @@
 ## General list
-- API investigation (with nicobari and Al12rs)
+- API investigation (with nicobari and Al Gabriel)
 - API abstract 
