@@ -25,7 +25,7 @@
     - model,
     - number of passengers.
 
-## Ambiguities that need clarification:
+### Ambiguities that need clarification:
 - Dashboard 30d history:
     - Can user select something less than 30 days?
     - Can user select a range of time to view or just last x days/time?
