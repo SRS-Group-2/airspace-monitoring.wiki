@@ -9,16 +9,144 @@ Operation
 
 Request
 
-|	Property	|	Type	|	Description	|
-|	---	|	---	|	---	|	
-|	time	|	integer	|	The time in seconds since epoch (Unix time stamp to retrieve states for. Current time will be used if omitted.	|
-|	icao24	|	string	|	One or more ICAO24 transponder addresses represented by a hex string (e.g. abc9f3). To filter multiple ICAO24 append the property once for each address. If omitted, the state vectors of all aircraft are returned.	|
+|	Property	|
+|	---	|
+|	time	|
+|	icao24	|	
 
 Response
 
-| Index	| Property |	Type	| Description |
-|	---	|	---	|	---	|     ---     |	
+| Index	| Property |
+|	---	|	---  |
+| 0 | icao24 | 
+| 1 | callsign |
+| 2 | origin_country |
+| 4 | last_contact | 
+| 5 | longitude |
+| 6 | latitude | 
+| 7 | velocity | 
 
+***Flights in Time Interval***
+
+Operation 
+
+|	GET /flights/all	      |
+|	---	|
+
+Request
+
+|	Property	|	
+|	---	|	
+|	begin	|
+|	end	|
+
+The given time interval must not be larger than two hours!
+
+Response
+
+| Property |
+|	---	|	
+| icao24 | 
+| firstSeen |
+| estDepartureAirport |
+| lastSeen |
+| estArrivalAirport | 
+| callsign | 
+| estDepartureAirportHorizDistance |
+| estDepartureAirportVertDistance |
+| estArrivalAirportHorizDistance |
+| estArrivalAirportVertDistance | 
+
+***Flights by Aircraft***
+
+Operation 
+
+|	GET /flights/aircraft	      |
+|	---	|
+
+Request
+
+|	Property	|	
+|	---	|	
+| icao24 | lower case |
+|	begin	|	
+|	end	|	
+
+The given time interval must not be larger than 30 days!
+
+Response
+
+| Property |	
+|	---	|
+| icao24 | 
+| firstSeen | 
+| lastSeen |
+| estArrivalAirport |
+| callsign |
+| estDepartureAirportHorizDistance | 
+| estDepartureAirportVertDistance | 
+| estArrivalAirportHorizDistance | 
+| estArrivalAirportVertDistance | 
+
+***Arrivals by Airport***
+
+Operation 
+
+|	GET /flights/arrival	      |
+|	---	|
+
+Request
+
+|	Property	|
+|	---	|	
+| airport | 
+|	begin	|	
+|	end	|
+
+The given time interval must not be larger than seven days!
+
+Response
+
+| Property |
+|	---	|	
+| icao24 |
+| firstSeen |
+| lastSeen |
+| callsign |
+| estDepartureAirportHorizDistance |
+| estDepartureAirportVertDistance | 
+| estArrivalAirportHorizDistance |
+| estArrivalAirportVertDistance |
+
+***Departures by Airport***
+
+Operation 
+
+|	GET /flights/departure	      |
+|	---	|
+
+Request
+
+|	Property	|
+|	---	|
+| airport |
+|	begin	|
+|	end	|
+
+The given time interval must not be larger than seven days!
+
+Response
+
+| Property |
+|	---	|
+| icao24 |
+| firstSeen |
+| lastSeen |
+| callsign |
+| estDepartureAirportHorizDistance | 
+| estDepartureAirportVertDistance |
+| estArrivalAirportHorizDistance |
+| estArrivalAirportVertDistance |
 
 #	All State Vectors
 
