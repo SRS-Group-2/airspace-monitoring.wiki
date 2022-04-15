@@ -1,20 +1,20 @@
 #	Abstract 
 
-***All State Vectors***
+## All State Vectors
 
-Operation 
+***Operation***
 
 |	GET /states/all	      |
 |	---	|
 
-Request
+***Request***
 
 |	Property	|
 |	---	|
 |	time	|
 |	icao24	|	
 
-Response
+***Response***
 
 | Index	| Property |
 |	---	|	---  |
@@ -26,14 +26,14 @@ Response
 | 6 | latitude | 
 | 7 | velocity | 
 
-***Flights in Time Interval***
+## Flights in Time Interval
 
-Operation 
+***Operation***
 
 |	GET /flights/all	      |
 |	---	|
 
-Request
+***Request***
 
 |	Property	|	
 |	---	|	
@@ -42,7 +42,7 @@ Request
 
 The given time interval must not be larger than two hours!
 
-Response
+***Response***
 
 | Property |
 |	---	|	
@@ -57,14 +57,14 @@ Response
 | estArrivalAirportHorizDistance |
 | estArrivalAirportVertDistance | 
 
-***Flights by Aircraft***
+## Flights by Aircraft
 
-Operation 
+***Operation***
 
 |	GET /flights/aircraft	      |
 |	---	|
 
-Request
+***Request***
 
 |	Property	|	
 |	---	|	
@@ -74,7 +74,7 @@ Request
 
 The given time interval must not be larger than 30 days!
 
-Response
+***Response***
 
 | Property |	
 |	---	|
@@ -88,14 +88,14 @@ Response
 | estArrivalAirportHorizDistance | 
 | estArrivalAirportVertDistance | 
 
-***Arrivals by Airport***
+## Arrivals by Airport
 
-Operation 
+***Operation***
 
 |	GET /flights/arrival	      |
 |	---	|
 
-Request
+***Request***
 
 |	Property	|
 |	---	|	
@@ -105,7 +105,7 @@ Request
 
 The given time interval must not be larger than seven days!
 
-Response
+***Response***
 
 | Property |
 |	---	|	
@@ -118,14 +118,14 @@ Response
 | estArrivalAirportHorizDistance |
 | estArrivalAirportVertDistance |
 
-***Departures by Airport***
+## Departures by Airport
 
-Operation 
+***Operation***
 
 |	GET /flights/departure	      |
 |	---	|
 
-##Request
+***Request***
 
 |	Property	|
 |	---	|
@@ -135,7 +135,7 @@ Operation
 
 The given time interval must not be larger than seven days!
 
-##Response
+***Response***
 
 | Property |
 |	---	|
