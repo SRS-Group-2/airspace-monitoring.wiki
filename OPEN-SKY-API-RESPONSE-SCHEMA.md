@@ -8,7 +8,7 @@ OPEN SKY API RESPONSE SCHEMA
 |	time	|	integer	|	The time in seconds since epoch (Unix time stamp to retrieve states for. Current time will be used if omitted.	|
 |	icao24	|	string	|	One or more ICAO24 transponder addresses represented by a hex string (e.g. abc9f3). To filter multiple ICAO24 append the property once for each address. If omitted, the state vectors of all aircraft are returned.	|
 
-In addition it is possibile to use a bound box to delimit the area of interest.
+In addition it is possibile to use a bounding box to delimit the area of interest.
 
 
 |	Property	|	Type	|	Description	|
