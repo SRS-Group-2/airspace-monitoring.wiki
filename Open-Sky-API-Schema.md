@@ -17,7 +17,7 @@ Request
 Response
 
 | Index	| Property |	Type	| Description |
-|	---	|	---	|	---	|	
+|	---	|	---	|	---	|     ---     |	
 
 
 #	All Vectors
