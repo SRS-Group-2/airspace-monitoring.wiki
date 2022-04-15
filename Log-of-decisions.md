@@ -1,0 +1,10 @@
+- Use teams for scheduling and attending meetings.
+- Use telegram for real time chat discussions and coordination.
+- Use GitHub as code repository.
+- Use GitHub projects and issues for jobs and tasks management and assignment (integration with PRs etc).
+- Use GitHub public repo to be able to use free features of GitHub (wiki pages, free actions, secret scanning etc).
+- Use GitHub wiki pages for design documents, collaboration documentation, work logging.
+- Use docker for production.
+- Use docker for build and development.
+- Use GitHub actions for CI (free for public repos! Don't pay GCP time).
+- Use talisman for local pre-commit secret detection.
