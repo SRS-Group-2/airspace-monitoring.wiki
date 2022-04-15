@@ -35,8 +35,10 @@
     - Is this a graphical view? Like a plane on a map?
     - What is a route?
         1. takeoff airport -> current coordinates -> landing airport?
-        2. only history of past to current coor?
-        3. takeoff loc-> history of past coor -> current coor -> landing loc
+        2. takeoff -> current coor?
+        3. history of coor -> current coor?
+        4. takeoff loc-> history of coor -> current coor -> landing loc?
+        5. only current coor?
     - For planes that don't takeoff or land in Italy, what to show?
     - If history of coordinates is needed, how much history should be kept? All of it? only last h?
     - What aircrafts can be queried? Only active or past as well?
