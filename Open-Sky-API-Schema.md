@@ -73,7 +73,10 @@ In addition it is possibile to use a bounding box to delimit the area of interes
 
 
 ***LIMITATIONS***
+
+
 Given time interval must not be larger than two hours
+
 ##	RESPONSE SCHEMA (JSON ARRAY)
 
 
