@@ -125,7 +125,7 @@ Operation
 |	GET /flights/departure	      |
 |	---	|
 
-Request
+##Request
 
 |	Property	|
 |	---	|
@@ -135,7 +135,7 @@ Request
 
 The given time interval must not be larger than seven days!
 
-Response
+##Response
 
 | Property |
 |	---	|
