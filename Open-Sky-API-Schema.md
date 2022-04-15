@@ -1,9 +1,11 @@
 #	Abstract 
 
 ***All State Vectors***
+
 Operation 
 
 |	GET /states/all	      |
+|	---	|
 
 Request
 
@@ -15,6 +17,7 @@ Request
 Response
 
 | Index	| Property |	Type	| Description |
+|	---	|	---	|	---	|	
 
 
 #	All Vectors
