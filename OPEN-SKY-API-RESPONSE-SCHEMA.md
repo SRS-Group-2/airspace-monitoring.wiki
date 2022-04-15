@@ -1,5 +1,3 @@
-OPEN SKY API RESPONSE SCHEMA
-============================
 #	All Vectors
 
 ***REQUEST PARAMETERS***
