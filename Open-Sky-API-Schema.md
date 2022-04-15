@@ -70,9 +70,13 @@ In addition it is possibile to use a bounding box to delimit the area of interes
 |	---	|	---	|	---	|	
 |	begin	|	integer	|	Start of time interval to retrieve flights for as Unix time (seconds since epoch)	|
 |	end	|	integer	|	End of time interval to retrieve flights for as Unix time (seconds since epoch)	|
+
+
 ***LIMITATIONS***
 Given time interval must not be larger than two hours
 ##	RESPONSE SCHEMA (JSON ARRAY)
+
+
 |	Property	|	Type	|	Description	|
 |	---	|	---	|	---	|
 |	icao24	|	string	|	Unique ICAO 24-bit address of the transponder in hex string representation. All letters are lower case.	|
