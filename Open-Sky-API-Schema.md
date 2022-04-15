@@ -150,7 +150,7 @@ The given time interval must not be larger than seven days!
 
 #	All State Vectors
 
-## REQUEST PARAMETERS
+## Request parameters
 |	Property	|	Type	|	Description	|
 |	---	|	---	|	---	|	
 |	time	|	integer	|	The time in seconds since epoch (Unix time stamp to retrieve states for. Current time will be used if omitted.	|
@@ -166,7 +166,7 @@ In addition it is possibile to use a bounding box to delimit the area of interes
 |	lamax	|	float	|	upper bound for the latitude in decimal degrees	|
 |	lomax	|	float	|	upper bound for the longitude in decimal degrees	|
 
-## RESPONSE SCHEMA
+## Response schema
 | Index	| Property |	Type	| Description |
 |	----	|	---	|	---	|	---	|
 |	0	| 	icao24 	|	string	| Unique ICAO 24-bit address of the transponder in hex string representation.|
@@ -187,13 +187,13 @@ In addition it is possibile to use a bounding box to delimit the area of interes
 |	15	|	spi	|	boolean	|	Whether flight status indicates special purpose indicator.	|
 |	16	|	position_source	|	int	|	Origin of this state’s position: 0 = ADS-B, 1 = ASTERIX, 2 = MLAT	|
 
-## RESPONSE EXAMPLE (as Python list)
+## Response example (as Python list)
 
 ['a808c4', 'PDT6223 ', 'United States', 1650029977, 1650029977, -75.6041, 38.196, 5600.7, False, 173.48, 206.03, -6.83, None, 5676.9, '3311', False, 0]
 
 #	Flights in time interval
 
-##	REQUEST PARAMETERS
+##	Request parameters
 |	Property	|	Type	|	Description	|
 |	---	|	---	|	---	|	
 |	begin	|	integer	|	Start of time interval to retrieve flights for as Unix time (seconds since epoch)	|
@@ -205,8 +205,7 @@ In addition it is possibile to use a bounding box to delimit the area of interes
 
 Given time interval must not be larger than two hours
 
-##	RESPONSE SCHEMA (JSON ARRAY)
-
+##	Response schema (as json array)
 
 |	Property	|	Type	|	Description	|
 |	---	|	---	|	---	|
@@ -221,3 +220,94 @@ Given time interval must not be larger than two hours
 |	estArrivalAirportHorizDistance	|	integer	|	Horizontal distance of the last received airborne position to the estimated arrival airport in meters	|
 |	estArrivalAirportVertDistance	|	integer	|	Vertical distance of the last received airborne position to the estimated arrival airport in meters	|
 |	departureAirportCandidatesCount	|	integer	|	Number of other possible departure airports. These are airports in short distance to estDepartureAirport.	|	arrivalAirportCandidatesCount	|	integer	|	Number of other possible departure airports. These are airports in short distance to _estArrivalAirport_.	|
+
+
+
+#	Flights by aircraft
+
+##	Request parameters
+
+|	Property	|	Type	|	Description	|
+|	---	|	---	|	---	|	
+|	icao24	|	string	|	Unique ICAO 24-bit address of the transponder in hex string representation. All letters need to be lower case	|
+|	begin	|	integer	|	Start of time interval to retrieve flights for as Unix time (seconds since epoch)	|
+|	end	|	integer	|	End of time interval to retrieve flights for as Unix time (seconds since epoch)	|
+
+
+***LIMITATIONS***
+
+Given time interval must not be larger than 30 days
+
+##	Response schema (as json array)
+
+|	Property	|	Type	|	Description	|
+|	---	|	---	|	---	|
+|	icao24	|	string	|	Unique ICAO 24-bit address of the transponder in hex string representation. All letters are lower case.	|
+|	firstSeen	|	integer	|	Estimated time of departure for the flight as Unix time (seconds since epoch).	|
+|	estDepartureAirport	|	string	|	ICAO code of the estimated departure airport. Can be null if the airport could not be identified.	|
+|	lastSeen	|	integer	|	Estimated time of arrival for the flight as Unix time (seconds since epoch)	|
+|	estArrivalAirport	|	string	|	ICAO code of the estimated arrival airport. Can be null if the airport could not be identified.	|
+|	Callsign	|	string	|	Callsign of the vehicle (8 chars). Can be null if no callsign has been received. If the vehicle transmits multiple callsigns during the flight, we take the one seen most frequently	|
+|	estDepartureAirportHorizDistance	|	integer	|	Horizontal distance of the last received airborne position to the estimated departure airport in meters	|
+|	estDepartureAirportVertDistance	|	integer	|	Vertical distance of the last received airborne position to the estimated departure airport in meters	|
+|	estArrivalAirportHorizDistance	|	integer	|	Horizontal distance of the last received airborne position to the estimated arrival airport in meters	|
+|	estArrivalAirportVertDistance	|	integer	|	Vertical distance of the last received airborne position to the estimated arrival airport in meters	|
+|	departureAirportCandidatesCount	|	integer	|	Number of other possible departure airports. These are airports in short distance to _estDepartureAirport_.|
+|	arrivalAirportCandidatesCount	|	integer	|	Number of other possible departure airports. These are airports in short distance to _estArrivalAirport_.	|
+
+#	Arrivals by airport
+
+##	Request parameters
+
+|	Property	|	Type	|	Description	|
+|	---	|	---	|	---	|	
+|	airport	|	string	|	ICAO identier for the airport	|
+|	begin	|	integer	|	Start of time interval to retrieve flights for as Unix time (seconds since epoch)	|
+|	end	|	integer	|	End of time interval to retrieve flights for as Unix time (seconds since epoch)	|
+
+##	Response schema (as json array)
+
+|	Property	|	Type	|	Description	|
+|	---	|	---	|	---	|
+|	icao24	|	string	|	Unique ICAO 24-bit address of the transponder in hex string representation. All letters are lower case.	|
+|	firstSeen	|	integer	|	Estimated time of departure for the flight as Unix time (seconds since epoch).	|
+|	estDepartureAirport	|	string	|	ICAO code of the estimated departure airport. Can be null if the airport could not be identified.	|
+|	lastSeen	|	integer	|	Estimated time of arrival for the flight as Unix time (seconds since epoch)	|
+|	estArrivalAirport	|	string	|	ICAO code of the estimated arrival airport. Can be null if the airport could not be identified.	|
+|	callsign	|	string	|	Callsign of the vehicle (8 chars). Can be null if no callsign has been received. If the vehicle transmits multiple callsigns during the flight, we take the one seen most frequently	|
+|	estDepartureAirportHorizDistance	|	integer	|	Horizontal distance of the last received airborne position to the estimated departure airport in meters	|
+|	estDepartureAirportVertDistance	|	integer	|	Vertical distance of the last received airborne position to the estimated departure airport in meters	|	
+|	estArrivalAirportHorizDistance	|	integer	|	Horizontal distance of the last received airborne position to the estimated arrival airport in meters	|
+|	estArrivalAirportVertDistance	|	integer	|	Vertical distance of the last received airborne position to the estimated arrival airport in meters	|
+|	departureAirportCandidatesCount	|	integer	|	Number of other possible departure airports. These are airports in short distance to _estDepartureAirport_.	|
+|	arrivalAirportCandidatesCount	|	integer	|	Number of other possible departure airports. These are airports in short distance to _estArrivalAirport_.	|
+
+
+#	Departures by airport
+
+##	Request parameters
+
+|	Property	|	Type	|	Description	|
+|	---	|	---	|	---	|	
+|	airport	|	string	|	ICAO identier for the airport	|
+|	begin	|	integer	|	Start of time interval to retrieve flights for as Unix time (seconds since epoch)	|
+|	end	|	integer	|	End of time interval to retrieve flights for as Unix time (seconds since epoch)	|
+
+##	Response schema (as json array)
+
+|	Property	|	Type	|	Description	|
+|	---	|	---	|	---	|
+|	icao24	|	string	|	Unique ICAO 24-bit address of the transponder in hex string representation. All letters are lower case.	|
+|	firstSeen	|	integer	|	Estimated time of departure for the flight as Unix time (seconds since epoch).	|
+|	estDepartureAirport	|	string	|	ICAO code of the estimated departure airport. Can be null if the airport could not be identified.	|
+|	lastSeen	|	integer	|	Estimated time of arrival for the flight as Unix time (seconds since epoch)	|
+|	estArrivalAirport	|	string	|	ICAO code of the estimated arrival airport. Can be null if the airport could not be identified.	|
+|	callsign	|	string	|	Callsign of the vehicle (8 chars). Can be null if no callsign has been received. If the vehicle transmits multiple callsigns during the flight, we take the one seen most frequently	|
+|	estDepartureAirportHorizDistance	|	integer	|	Horizontal distance of the last received airborne position to the estimated departure airport in meters	|
+|	estDepartureAirportVertDistance	|	integer	|	Vertical distance of the last received airborne position to the estimated departure airport in meters	|	
+|	estArrivalAirportHorizDistance	|	integer	|	Horizontal distance of the last received airborne position to the estimated arrival airport in meters	|
+|	estArrivalAirportVertDistance	|	integer	|	Vertical distance of the last received airborne position to the estimated arrival airport in meters	|
+|	departureAirportCandidatesCount	|	integer	|	Number of other possible departure airports. These are airports in short distance to _estDepartureAirport_.	|
+|	arrivalAirportCandidatesCount	|	integer	|	Number of other possible departure airports. These are airports in short distance to _estArrivalAirport_.	|
+
+
