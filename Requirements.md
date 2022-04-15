@@ -15,7 +15,7 @@
 ### Dashboard requirements:
 1. Show cumulative distance traveled by planes in the Italian airspace in the last: 1h, 6h, 24h.
 2. Show cumulative CO2 produced (estimated) by planes in the Italian airspace in the last: 1h, 6h, 24h.
-3. Show up to 30d history values of cumulative distance and cumulative CO2 emission statistics.
+3. Show 30d history values of cumulative distance and cumulative CO2 emission statistics.
 4. Show a real-time list of events, filterable by Italian airport, regarding: departures, arrivals.
 5. Show real-time position and route of a user queried aircraft.
 6. Show details regarding a user queried aircraft:
@@ -24,6 +24,22 @@
     - registration number,
     - model,
     - number of passengers.
+
+## Ambiguities that need clarification:
+- Dashboard 30d history:
+    - Can user select something less than 30 days?
+    - Can user select a range of time to view or just last x days/time?
+    - Is history per day or per hour (30 times 24h sums, or 720 times 1h sums)?
+    - Can user select different coarseness of sums (day, hour)?
+- Dashboard real-time position and route:
+    - Is this a graphical view? Like a plane on a map?
+    - What is a route?
+        1. takeoff airport -> current coordinates -> landing airport?
+        2. only history of past to current coor?
+        3. takeoff loc-> history of past coor -> current coor -> landing loc
+    - For planes that don't takeoff or land in Italy, what to show?
+    - If history of coordinates is needed, how much history should be kept? All of it? only last h?
+    - What aircrafts can be queried? Only active or past as well?
 
 ## Old
 The system to be created **must** have the following functionalities:
