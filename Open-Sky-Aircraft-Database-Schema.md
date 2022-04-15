@@ -1,4 +1,4 @@
-It is possibile to search through each one of this property, the Open Sky Aircraft Database will show every corrispondences found.
+It is possibile to search through each one of this property, the Open Sky Aircraft Database will show every corrispondence found.
 
 | Property | Description |
 | --- | --- |
