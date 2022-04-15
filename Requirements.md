@@ -37,7 +37,7 @@
         1. takeoff airport -> current coordinates -> landing airport?
         2. takeoff -> current coor?
         3. history of coor -> current coor?
-        4. takeoff loc-> history of coor -> current coor -> landing loc?
+        4. takeoff -> history of coor -> current coor -> landing?
         5. only current coor?
     - For planes that don't takeoff or land in Italy, what to show?
     - If history of coordinates is needed, how much history should be kept? All of it? only last h?
