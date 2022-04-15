@@ -16,3 +16,4 @@ Looking at the overall picture of the DevSecOps process the main areas on which 
 
 ### Repo
 - set up with Al12rs rules about managing the main branch (done mainly by Al12rs)
+- set up dependabot for dependecies updates, 
