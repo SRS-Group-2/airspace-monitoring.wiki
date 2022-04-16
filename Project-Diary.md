@@ -1,0 +1,115 @@
+# Project Diary
+This page documents and timelines the work done by the team on the project.
+
+# 11th April
+### General:
+- Finalized group participants.
+- Agreed to use Telegram for discussing.
+- Agreed on assigned Airspace monitoring project.
+- Agreed on weekly in person meetings in Bologna.
+- Created a Team on Teams and scheduled a Teams meeting for the next day.
+
+# 12th April
+### General:
+- Team meeting:
+    - Discussed merits of GCP and Azure.
+    - Agreed on GitHub for code hosting.
+    - Agreed on GitHub Projects for task management.
+    - Agreed on GitHub Wiki for documentation.
+    - Discussed individual experience, skills and knowledge better allocate tasks.
+    - Discussed requirements and found questions to ask client (tutor).
+    - Tentatively decided on Scala for backend.
+    - Assigned tentative roles:
+        - GrikFreak, nicobari: development
+        - Gio-R: security
+        - Al, enri: operations
+    - Assigned tasks and fixed a teams meeting for 21/04.
+    - Decided on English for all project related documents.
+### Al:
+- Set up a GitHub organization for the team.
+- Set up a GitHub repo for the project.
+- Set up wiki pages.
+- Set up GitHub permissions and invites.
+- Started studying Docker basics.
+### Gio-R:
+- Sent email to client for requirements clarification with enri and nicobari.
+- Set up GitHub Projects boards with Al.
+### Grik & nicobari:
+- Set up meeting for 14/04 to study OpenSky API and investigate other APIs.
+
+# 13th April
+### General:
+- Got answer from client regarding requirement doubts.
+- Discussed requirements on Telegram.
+- Discussed API language choice, considered JS for API and Scala for computation behind the scenes.
+- Discussed front end briefly.
+### Gio-R:
+- Set up useful links wiki page.
+- Created Requirements wiki page and elaborated them some.
+### Al:
+- Investigated Scala frameworks and tools for creating an API: many tools, some too big, some too limited for our purposes. No standout solution.
+- Continued learning and familiarizing with Docker.
+
+# 14th April
+### General:
+- Discussed secret scanning solutions for secret commit prevention.
+- Found that GitHub automatically scans for secrets on public repos.
+- Discussed requirements again and found uncertainties concerning:
+    - Historical data granularity.
+    - Route display requirements. 
+### Al:
+- Set up push prevention rules for main branch with Gio-R.
+- Tested Talisman setup and found that it isn't infallible but should prevent most common problems.
+- Reformulated the explicit requirements in a more concise an schematic manner.
+- Finished learning and familiarizing with Docker.
+- Wrote instructions for the rest of the team to install WSL2 and Docker desktop.
+### Gio-R:
+- Sent mail to professor to communicate interest in project workspaces on uni premises.
+- Investigated pre-commit secret scanning, selected Talisman as solution.
+- Wrote instructions for the rest of the team to install Talisman.
+- Set up Dependabot on GitHub for dependency update management.
+
+# 15th April
+### Al:
+- Added "need clarification" section to Requirements document.
+- Participated in API investigation meeting, mostly as listener.
+- Investigated GitHub actions as a CI solution: completely free, feature rich, supports containers and best integration with GitHub. Limits well beyond what we require.
+- Investigated GitHub Workspaces for collaborative development but found no free option.
+- Started investigating devcontainers for instant, portable and isolated development environment setup.
+### nico & Grik:
+- Meeting for API investigation:
+    - Investigated what data OpenSky offers, comparing with what the requirements want.
+    - Investigated other APIs to obtain aircraft model from ICAO24 identifier: selected OpenSky database as optimal solution.
+    - Investigated other APIs to obtain number of passengers or even number of seats:
+        - Most other APIs in airtraffic domain are payed subscription based.
+        - Most free offers are incredibly limited (100 requests/month).
+        - No suitable solution was found.
+    - Investigated solution for CO2 emission estimation:
+        - Most calculators require number of passengers and other characteristics  like fuel load as well as aircraft model.
+        - Found useful resources to approximate emissions ourselves:
+            - https://www.eci.ox.ac.uk/research/energy/downloads/jardine09-carboninflights.pdf
+            - https://en.wikipedia.org/wiki/Fuel_economy_in_aircraft
+        - We are still missing a database for model -> emissions
+- Wrote detailed table for OpenSky API and OpenSky database.
+- Wrote concise schema for interesting API endpoints and data.
+
+# 16th April
+### General:
+### Al:
+- Investigated solutions for work logging:
+    - There are apparently no solutions for shared work diaries, could be an idea for future projects.
+    - Manually created a document with dated sections where team can log work and progress done.
+    - Filled in document with all previous done work that was recalled. 
+### Gio-R:
+### nico:
+
+### Grik:
+### enri:
+
+# xxth April
+### General:
+### Al:
+### Gio-R:
+### nico:
+### Grik:
+### enri:
