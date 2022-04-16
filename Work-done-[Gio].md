@@ -1,19 +1,20 @@
 # Work done by Gio-R
-## General list
-- Request requirements clarification
-- Github projects setup
+13/04/2022
+- [general] Request requirements clarification
+- [general] Github projects setup
 
-## Security part
-Looking at the overall picture of the DevSecOps process the main areas on which to focus have been defined:
-- development environment
-- produced code
-- repo
-- build/test/deploy pipeline
-- production environment
+14/04/2022
+- [security] Identified main areas on which to focus:
+  - development environment (dev-env)
+  - produced code (code)
+  - repo (repo)
+  - build/test/deploy pipeline (pipeline)
+  - production environment (prod)
+- [dev-env] Avoid the commit of secrets using Talisman (prepare config file and instructions for devs to follow)
+- [repo] set up with Al12rs rules about managing the main branch (done mainly by Al12rs)
 
-### Development environment
-- avoid the commit of secrets using Talisman (prepare config file and instructions for devs to follow)
+15/04/2022
+- [repo] set up dependabot for dependecies updates
 
-### Repo
-- set up with Al12rs rules about managing the main branch (done mainly by Al12rs)
-- set up dependabot for dependecies updates, 
+16/04/2022
+- [code] look up tools for static code scan and web app scan. Two proposals have been selected: OWASP ZAP (which type is still up for thought) for the web scan and SonarQube for the static code scan. Both are free and GitHub actions are available.
