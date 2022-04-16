@@ -1,5 +1,5 @@
 # Project Diary
-This page documents and timelines the work done by the team on the project.
+This page documents and timelines all the work done by the team on the project.
 
 # 11th April
 ### General:
