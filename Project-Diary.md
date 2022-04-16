@@ -99,7 +99,8 @@ This page documents and timelines all the work done by the team on the project.
 - Investigated solutions for work logging:
     - There are apparently no solutions for shared work diaries, could be an idea for future projects.
 - Manually created a document with dated sections where team can log work and progress done (Project Diary).
-- Filled in Project Diary with all previous done work that was recalled. 
+- Filled in Project Diary with all previous done work that was recalled.
+- Rewrote a more concise version of the openSky API reference.
 ### Gio-R:
 - look up tools for static code scan and web app scan. Two proposals have been selected: OWASP ZAP (which type is still up for thought) for the web scan and SonarQube for the static code scan. Both are free and GitHub actions are available. SonarCloud may be a hosted alternative to SonarQube, while CodeQL could be used if the languages used for development are supported.
 - done an initial test of OWASP ZAP and SonarQube
