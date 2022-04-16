@@ -91,7 +91,7 @@ This page documents and timelines all the work done by the team on the project.
             - https://en.wikipedia.org/wiki/Fuel_economy_in_aircraft
         - We are still missing a database for model -> emissions
 - Wrote detailed table for OpenSky API and OpenSky database.
-- Wrote concise schema for interesting API endpoints and data.
+- Wrote concise schema (abstract) for interesting API endpoints.
 
 # 16th April
 ### General:
