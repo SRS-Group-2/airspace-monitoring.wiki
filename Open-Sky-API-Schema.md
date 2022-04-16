@@ -1,5 +1,54 @@
 #	Abstract 
 
+### GET /states/all:
+- **Params**:
+    - time (opt)
+    - icao24 (opt)
+- **Response**: [ ]
+    - icao24
+    - callsign
+    - origin_country
+    - time_position
+    - longitude
+    - latitude
+    - velocity
+    - on_ground
+    - true_track
+### GET /flights/all:
+- **Params**:
+    - begin (req)
+    - end (req)(time interval must be less than 2h)
+- **Response**: [ ]
+    - icao24
+    - callsing
+    - firstSeen
+    - lastSeen
+    - estDepartureAirport
+    - estArrivalAirport
+    - estDepartureAirportHorizDistance
+    - estArrivalAirportHorizDistance
+### GET /flights/aircraft:
+- **Params**:
+    - icao24 (req)
+    - begin (req)
+    - end (req)(time interval must be less than 30d)
+- **Response**: [ ]
+    - same as flights/all
+### GET /flights/arrival:
+- **Params**:
+    - icao24 (req)
+    - begin (req)
+    - end (req)(time interval must be less than 7d)
+- **Response**: [ ]
+    - same as flights/all
+### GET /flights/departure:
+- **Params**:
+    - icao24 (req)
+    - begin (req)
+    - end (req)(time interval must be less than 7d)
+- **Response**: [ ]
+    - same as flights/all
+
 ## All State Vectors
 
 ***Operation***
