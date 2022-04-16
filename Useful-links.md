@@ -15,8 +15,12 @@ https://gist.github.com/graydon/11198540
 ### Flink
 https://github.com/Gio-R/flink-experiments
 
+## Similar projects:
+https://github.com/xSNOWM4Nx/react-flight-tracker
+
 ## To be explored
 https://www.easa.europa.eu/eaer/appendix
+
 
 ### CO2 Emission Calculation
 https://www.eci.ox.ac.uk/research/energy/downloads/jardine09-carboninflights.pdf  
