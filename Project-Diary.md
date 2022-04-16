@@ -98,8 +98,8 @@ This page documents and timelines the work done by the team on the project.
 ### Al:
 - Investigated solutions for work logging:
     - There are apparently no solutions for shared work diaries, could be an idea for future projects.
-    - Manually created a document with dated sections where team can log work and progress done.
-    - Filled in document with all previous done work that was recalled. 
+- Manually created a document with dated sections where team can log work and progress done (Project Diary).
+- Filled in Project Diary with all previous done work that was recalled. 
 ### Gio-R:
 ### nico:
 
