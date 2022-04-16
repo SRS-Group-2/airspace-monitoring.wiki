@@ -110,7 +110,6 @@ This page documents and timelines all the work done by the team on the project.
 - identified possible tool for monitoring (Prometheus)
 
 ### nico:
-
 ### Grik:
 ### enri:
 
