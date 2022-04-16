@@ -23,7 +23,7 @@ This page documents and timelines the work done by the team on the project.
         - GrikFreak, nicobari: development
         - Gio-R: security
         - Al, enri: operations
-    - Assigned tasks and fixed a teams meeting for 21/04.
+    - Assigned tasks and fixed a teams meeting for 21/04 (enri will be away for a week).
     - Decided on English for all project related documents.
 ### Al:
 - Set up a GitHub organization for the team.
