@@ -20,4 +20,11 @@
 - [security:code] look up tools for static code scan and web app scan. Two proposals have been selected: OWASP ZAP (which type is still up for thought) for the web scan and SonarQube for the static code scan. Both are free and GitHub actions are available. SonarCloud may be a hosted alternative to SonarQube, while CodeQL could be used if the languages used for development are supported.
 - [security:pipeline] identified possible GitHub Actions for use of secrets (Vault Secrets, Get Secret Manager secrets)
 - [security:pipeline] identified possible tools for container images scanning (Azure tool, GCP tool, Clair, Trivy)
-- [security:prod] identified possible tools for logs aggregation (
+- [security:prod] identified possible tools for logs aggregation (Fluentd, Grafana Loki (good fit with Kubernetes and Prometheus))
+- [monitoring] identified possible tool for monitoring (Prometheus)
+
+Future plans:
+- test SonarQube
+- set up pipeline
+- set up accounts for each service
+- choose tools from identified ones
