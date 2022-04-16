@@ -29,3 +29,4 @@ Future plans:
 - set up pipeline
 - set up accounts for each service
 - choose tools from identified ones
+- [security:code] propose use of SonarLint
