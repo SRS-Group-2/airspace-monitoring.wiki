@@ -17,4 +17,4 @@
 - [repo] set up dependabot for dependecies updates
 
 16/04/2022
-- [code] look up tools for static code scan and web app scan. Two proposals have been selected: OWASP ZAP (which type is still up for thought) for the web scan and SonarQube for the static code scan. Both are free and GitHub actions are available. SonarCloud may be a hosted alternative to SonarQube.
+- [code] look up tools for static code scan and web app scan. Two proposals have been selected: OWASP ZAP (which type is still up for thought) for the web scan and SonarQube for the static code scan. Both are free and GitHub actions are available. SonarCloud may be a hosted alternative to SonarQube, while CodeQL could be used if the languages used for development are supported.
