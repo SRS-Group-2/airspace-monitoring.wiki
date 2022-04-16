@@ -16,15 +16,15 @@
 
 ***Response***
 
-| Index	| Property |
-|	---	|	---  |
-| 0 | icao24 | 
-| 1 | callsign |
-| 2 | origin_country |
-| 4 | last_contact | 
-| 5 | longitude |
-| 6 | latitude | 
-| 7 | velocity | 
+|  Property |
+|  ---  |
+| icao24 | 
+| callsign |
+| origin_country |
+| last_contact | 
+| longitude |
+| latitude | 
+| velocity | 
 
 ## Flights in Time Interval
 
