@@ -25,7 +25,7 @@
 - [monitoring] identified possible tool for monitoring (Prometheus)
 
 Future plans:
-- [security:code] do more in depth tests of OWASP ZAP and SonarQube
+- [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
 - set up pipeline
 - set up accounts for each service
 - choose tools from identified ones
