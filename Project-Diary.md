@@ -100,6 +100,7 @@ This page documents and timelines all the work done by the team on the project.
     - There are apparently no solutions for shared work diaries, could be an idea for future projects.
 - Manually created a document with dated sections where team can log work and progress done (Project Diary).
 - Filled in Project Diary with all previous done work that was recalled.
+- Investigated markdown collaboration tools for simultaneously editing documentation: found HackMD, but everyone with link can edit as well.
 - Rewrote a more concise version of the openSky API reference.
 - Investigated OpenSky aircraft database:
     - There is no official API to query it.
