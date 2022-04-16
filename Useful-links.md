@@ -5,7 +5,6 @@ https://opensky-network.org/aircraft-profile?icao24=4ca8f7
 https://openskynetwork.github.io/opensky-api/
 
 https://atmdata.github.io/sources/
-https://www.easa.europa.eu/domains/environment/icao-aircraft-engine-emissions-databank
 
 ### Bounding boxes 
 https://gist.github.com/graydon/11198540
