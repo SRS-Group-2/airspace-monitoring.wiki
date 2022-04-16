@@ -105,6 +105,9 @@ This page documents and timelines all the work done by the team on the project.
     - There is no official API to query it.
     - There is actually an API metadata/aircrafts but there might be a origin check.
     - We may need to download the dataset and make our service.
+- Found atmdata page which is a reference to get all kinds of air traffic related data.
+- Started investigating some pages on there.
+- Found some similar projects to ours, which could be useful as reference.
 ### Gio-R:
 - look up tools for static code scan and web app scan. Two proposals have been selected: OWASP ZAP (which type is still up for thought) for the web scan and SonarQube for the static code scan. Both are free and GitHub actions are available. SonarCloud may be a hosted alternative to SonarQube, while CodeQL could be used if the languages used for development are supported.
 - done an initial test of OWASP ZAP and SonarQube
