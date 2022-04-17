@@ -117,10 +117,6 @@ This page documents and timelines all the work done by the team on the project.
 - identified possible tools for logs aggregation (Fluentd, Grafana Loki (good fit with Kubernetes and Prometheus))
 - identified possible tool for monitoring (Prometheus)
 
-### nico:
-### Grik:
-### enri:
-
 # xxth April
 ### General:
 ### Al:
