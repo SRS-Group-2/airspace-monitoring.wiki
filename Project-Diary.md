@@ -118,7 +118,7 @@ This page documents and timelines all the work done by the team on the project.
 
 # 18th April
 ### Al:
-- Wrote email to ask client for requirement clarifications and potential future meeting hours.
+- Wrote email to ask client for requirement clarifications and potential future meeting hours, with Gio-R's help.
 
 # xxth April
 ### General:
