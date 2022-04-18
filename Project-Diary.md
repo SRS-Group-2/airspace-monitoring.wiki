@@ -94,7 +94,6 @@ This page documents and timelines all the work done by the team on the project.
 - Wrote concise schema (abstract) for interesting API endpoints.
 
 # 16th April
-### General:
 ### Al:
 - Investigated solutions for work logging:
     - There are apparently no solutions for shared work diaries, could be an idea for future projects.
@@ -118,7 +117,6 @@ This page documents and timelines all the work done by the team on the project.
 - identified possible tool for monitoring (Prometheus)
 
 # 18th April
-### General:
 ### Al:
 - Wrote email to ask client for requirement clarifications and potential future meeting hours.
 
