@@ -120,6 +120,11 @@ This page documents and timelines all the work done by the team on the project.
 ### Al:
 - Wrote email to ask client for requirement clarifications and potential future meeting hours, with Gio-R's help.
 
+# 19th April
+### General:
+### Al:
+
+
 # xxth April
 ### General:
 ### Al:
