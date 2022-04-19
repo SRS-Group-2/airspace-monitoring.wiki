@@ -29,7 +29,7 @@
 
 ### Requirement issues:
 
-# Functional Requirements:
+# Implicit Requirements:
 
 ### Service (API) requirements:
 ### Dashboard requirements:
