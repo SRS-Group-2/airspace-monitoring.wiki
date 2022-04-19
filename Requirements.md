@@ -45,4 +45,4 @@ Data required: landing and taking off from every airport
 Data required: positions of the planes
 
 4. To satisfy the requirement, data about each plane must be obtained and shown to the user
-Data required: model, operator, registration country, registration number and number of passengers
+Data required: model, operator, registration country and registration.
