@@ -7,7 +7,7 @@ How to set up development environment for this project
 - In powershell run `wsl --install`
    This should enable the VirtualMachinePlatform and the Windows Subsystem for Linux optional components of windows and install the WSL
 - To make sure WSL is up to date run `wsl --update`
-- We need WLS2 so to check you have the correct version run `wls --status` and make sure the default version is 2.
+- We need WLS2 so to check you have the correct version run `wsl --status` and make sure the default version is 2.
 - If it isn't, use `wsl --set-default-version 2` to set it to wsl2.
 - Install the ubuntu base image with `wsl --install ubuntu`
 
