@@ -39,13 +39,13 @@
 
 | Endpoint | Method   | Parameters | Values   | Data needed |
 | -------- | -------- | ---------- | -------- | -- |
-| /distance | GET | timeframe {1h, 6h, 24h} | cumulative_distance | cumulative distance every x minutes |
-| /distance/history | GET | start_timestamp, stop_timestamp | array of values | hourly cumulative distances
-| /co2 | GET     | timeframe {1h, 6h, 24h} | cumulative_co2 | cumulative CO2 every x minutes |
-| /co2/history | GET     | start_timestamp, stop_timestamp | array of values | hourly cumulative CO2
-| /airports | GET | - | array of <icao24, name(?)> | | 
-| /airports/{code}/takeoffs | GET/websocket | - | array of <icao24, timestamp> | |
-| /airports/{code}/landings | GET/websocket | - | array of <icao24, timestamp> | |
+| /distance | GET | timeframe {1h, 6h, 24h} | cumulative_distance | past and current coordinates of same aircraft, for all aircrafts (past might just be 15 seconds) |
+| /distance/history | GET | start_timestamp, stop_timestamp | array of values | x minutes (e.g. 5) distance sums for each x minute increment.
+| /co2 | GET     | timeframe {1h, 6h, 24h} | cumulative_co2 | distance + potentially aircraft info for more accurate estimate |
+| /co2/history | GET     | start_timestamp, stop_timestamp | array of values | x minutes co2 sums for each x minute increment.
+| /airports | GET | - | array of <icao24, name(?)> | database (could be static, e.g. from wikipedia) of Italian airports| 
+| /airports/{code}/takeoffs | GET/websocket | - | array of <icao24, timestamp> | list of planes departed in the last x time (short as possible) from y airport |
+| /airports/{code}/landings | GET/websocket | - | array of <icao24, timestamp> | list of planes arrived in the last x time (short as possible) to y airport  |
 | /aircrafts | GET | - | array of icao24 | list of aircrafts in italian territory at the moment |
 | /aircrafts/{code}/position | GET/websocket | - | current_position | current position of queried aircraft |
 | /aircrafts/{code}/info  | GET | - | registration country, model, operator, registration number of queried aircraft | |
