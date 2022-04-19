@@ -29,7 +29,10 @@
 
 ### Requirement issues:
 
+# Functional Requirements:
 
+### Service (API) requirements:
+### Dashboard requirements:
 
 ## Initial Analysis of requirements
 1. [Required+Optional] To satisfy this requirement it is necessary to compute the distance travelled by the planes in a given time frame. The CO2 emitted can simply be computed from the distance. The distance travelled by a plane in a given time frame can be obtained by getting all the positions (inside the italian air space) in which the plane has been detected in that time frame, then computing the difference between each two consecutive positions, then summing up all the differences. Every plane that enters the italian air space must be tracked, to get every position at which it is found.
