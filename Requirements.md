@@ -1,11 +1,17 @@
-# Explicit Requirements:
+# Requirements:
 
 ### Service (API) requirements:
-1. Provide a stream of events filterable by (Italian) airport: 
+1. Provide distance traveled by planes in the Italian airspace in the last: 1h, 6h, 24h.
+2. Provide cumulative CO2 produced (estimated) by planes in the Italian airspace in the last: 1h, 6h, 24h.
+3. Provide historic values of cumulative distance and cumulative CO2 emission statistics for a selectable interval of time, within the last 30 days. Historic values are daily/hourly values.
+4. Provide a stream of events filterable by (Italian) airport: 
     - takeoffs, 
     - landings.
-2. Provide a stream of coordinates of a specified aircraft in Italian airspace.
-3. Provide information regarding a specified aircraft in Italian airspace:
+5. Provide a list of Italian airports:
+    - icao24,
+    - name (IATA)
+6. Provide a stream of coordinates of a specified aircraft in Italian airspace.
+7. Provide information regarding a specified aircraft in Italian airspace:
     - registration country,
     - operator,
     - registration number,
@@ -30,21 +36,6 @@
 ### Requirement issues:
 
 # Exposed API
-1. Provide distance traveled by planes in the Italian airspace in the last: 1h, 6h, 24h.
-2. Provide cumulative CO2 produced (estimated) by planes in the Italian airspace in the last: 1h, 6h, 24h.
-3. Provide historic values of cumulative distance and cumulative CO2 emission statistics for a selectable interval of time, within the last 30 days. Historic values are daily/hourly values.
-4. Provide a stream of events filterable by (Italian) airport: 
-    - takeoffs, 
-    - landings.
-5. Provide a list of Italian airports:
-    - icao24,
-    - name (IATA)
-6. Provide a stream of coordinates of a specified aircraft in Italian airspace.
-7. Provide information regarding a specified aircraft in Italian airspace:
-    - registration country,
-    - operator,
-    - registration number,
-    - model
 
 | Endpoint | Method   | Parameters | Values   | Data needed |
 | -------- | -------- | ---------- | -------- | -- |
