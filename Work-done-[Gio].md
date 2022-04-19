@@ -14,7 +14,7 @@
 - [security:repo] set up with Al12rs rules about managing the main branch (done mainly by Al12rs)
 
 15/04/2022
-- [security:repo] set up dependabot for dependecies updates
+- [security:code,repo] set up dependabot for dependecies updates
 
 16/04/2022
 - [security:code] look up tools for static code scan and web app scan. Two proposals have been selected: OWASP ZAP (which type is still up for thought) for the web scan and SonarQube for the static code scan. Both are free and GitHub actions are available. SonarCloud may be a hosted alternative to SonarQube, while CodeQL could be used if the languages used for development are supported.
@@ -24,9 +24,14 @@
 - [security:prod] identified possible tools for logs aggregation (Fluentd, Grafana Loki (good fit with Kubernetes and Prometheus))
 - [monitoring] identified possible tool for monitoring (Prometheus)
 
+19/04/2022
+- [security:code] test SonarLint -> not usable for Scala, ok for secrets, Java, JS/TS, Python, HTML
+- [security:code] decide on use of https://find-sec-bugs.github.io/ for SonarQube, to add rules for Java
+- [security:code] found OWASP dependency check, may be an alternative/addition to dependabot 
+
 Future plans:
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
 - set up pipeline
 - set up accounts for each service
 - choose tools from identified ones
-- [security:code] propose use of SonarLint
+- [security:code] prepare list of good coding security practices
