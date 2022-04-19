@@ -9,8 +9,7 @@
     - registration country,
     - operator,
     - registration number,
-    - model,
-    - number of passengers.
+    - model
 
 ### Dashboard requirements:
 1. Show cumulative distance traveled by planes in the Italian airspace in the last: 1h, 6h, 24h.
