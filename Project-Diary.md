@@ -122,7 +122,16 @@ This page documents and timelines all the work done by the team on the project.
 
 # 19th April
 ### General:
-### Al:
+- Teams meeting with Gio-R, Al, nico, davide:
+    - Identified implicit API requirements.
+    - Defined draft of API public endpoints.
+    - Discussed about cloud vendor lock in (would be better if service could be migrated without too much effort).
+    - Discussed about database choices (decided to investigate -> nico, enri).
+    - Defined for each API endpoint what the basic approach will be to satisfy the service.
+    - Discussed potential scalability issues for each end point and for websockets.
+    - Decided to look into best approaches for scalable real-time data streaming (Al).
+    - Assigned Gio-R to look into spin up services approaches for long service requests (polling and streaming data).
+
 
 
 # xxth April
