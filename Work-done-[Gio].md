@@ -28,6 +28,7 @@
 - [security:code] test SonarLint -> not usable for Scala, ok for secrets, Java, JS/TS, Python, HTML
 - [security:code] decide on use of https://find-sec-bugs.github.io/ for SonarQube, to add rules for Java
 - [security:code] found OWASP dependency check, may be an alternative/addition to dependabot 
+- [general] requirements integration
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
