@@ -30,6 +30,7 @@
 - [security:code] found OWASP dependency check, may be an alternative/addition to dependabot 
 
 Future plans:
+- [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
 - set up pipeline
 - set up accounts for each service
