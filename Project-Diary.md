@@ -122,7 +122,7 @@ This page documents and timelines all the work done by the team on the project.
 
 # 19th April
 ### General:
-- Teams meeting with Gio-R, Al, nico, davide:
+- Teams meeting with Gio-R, Al, nico, Grik:
     - Identified implicit API requirements.
     - Defined draft of API public endpoints.
     - Discussed about cloud vendor lock in (would be better if service could be migrated without too much effort).
