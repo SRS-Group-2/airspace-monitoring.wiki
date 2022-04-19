@@ -26,7 +26,6 @@
 ### Ambiguities that need clarification:
 - Dashboard 30d history:
     - Can user select different coarseness of sums (day, hour)?
-- Dashboard real-time position and route:
 
 ### Requirement issues:
 
