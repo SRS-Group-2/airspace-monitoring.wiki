@@ -29,6 +29,36 @@
 
 ### Requirement issues:
 
+# Exposed API
+1. Provide distance traveled by planes in the Italian airspace in the last: 1h, 6h, 24h.
+2. Provide cumulative CO2 produced (estimated) by planes in the Italian airspace in the last: 1h, 6h, 24h.
+3. Provide historic values of cumulative distance and cumulative CO2 emission statistics for a selectable interval of time, within the last 30 days. Historic values are daily/hourly values.
+4. Provide a stream of events filterable by (Italian) airport: 
+    - takeoffs, 
+    - landings.
+5. Provide a list of Italian airports:
+    - icao24,
+    - name (IATA)
+6. Provide a stream of coordinates of a specified aircraft in Italian airspace.
+7. Provide information regarding a specified aircraft in Italian airspace:
+    - registration country,
+    - operator,
+    - registration number,
+    - model
+
+| Endpoint | Method   | Parameters | Values   | Data needed |
+| -------- | -------- | ---------- | -------- | -- |
+| /distance | GET | timeframe {1h, 6h, 24h} | cumulative_distance | cumulative distance every x minutes |
+| /distance/history | GET | start_timestamp, stop_timestamp | array of values | hourly cumulative distances
+| /co2 | GET     | timeframe {1h, 6h, 24h} | cumulative_co2 | cumulative CO2 every x minutes |
+| /co2/history | GET     | start_timestamp, stop_timestamp | array of values | hourly cumulative CO2
+| /airports | GET | - | array of <icao24, name(?)> | | 
+| /airports/{code}/takeoffs | GET/websocket | - | array of <icao24, timestamp> | |
+| /airports/{code}/landings | GET/websocket | - | array of <icao24, timestamp> | |
+| /aircrafts | GET | - | array of icao24 | list of aircrafts in italian territory at the moment |
+| /aircrafts/{code}/position | GET/websocket | - | current_position | current position of queried aircraft |
+| /aircrafts/{code}/info  | GET | - | registration country, model, operator, registration number of queried aircraft | |
+
 # Implicit Requirements:
 
 ### Service (API) requirements:
