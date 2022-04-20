@@ -44,19 +44,15 @@
 | /distance/history | GET | start_timestamp, stop_timestamp | array of values | x minutes (e.g. 5) distance sums for each x minute increment.
 | /co2 | GET     | timeframe {1h, 6h, 24h} | cumulative_co2 | distance + potentially aircraft info for more accurate estimate |
 | /co2/history | GET     | start_timestamp, stop_timestamp | array of values | x minutes co2 sums for each x minute increment.
+| /aircraft | GET | - | array of icao24 | list of aircraft in italian territory at the moment |
+| /aircraft/{code}/position | GET/websocket | - | current_position | current position of queried aircraft |
 | /airports | GET | - | array of <icao24, name(?)> | database (could be static, e.g. from wikipedia) of Italian airports| 
 | /airports/{code}/takeoffs | GET/websocket | - | array of <icao24, timestamp> | list of planes departed in the last x time (short as possible) from y airport |
 | /airports/{code}/landings | GET/websocket | - | array of <icao24, timestamp> | list of planes arrived in the last x time (short as possible) to y airport  |
-| /aircraft | GET | - | array of icao24 | list of aircraft in italian territory at the moment |
-| /aircraft/{code}/position | GET/websocket | - | current_position | current position of queried aircraft |
 | /aircraft/{code}/info  | GET | - | registration country, model, operator, registration number of queried aircraft | |
 
-# Implicit Requirements:
 
-### Service (API) requirements:
-### Dashboard requirements:
-
-## Initial Analysis of requirements
+# Initial Analysis of requirements
 1. [Required+Optional] To satisfy this requirement it is necessary to compute the distance traveled by the planes in a given time frame. The CO2 emitted can simply be computed from the distance. The distance traveled by a plane in a given time frame can be obtained by getting all the positions (inside the Italian air space) in which the plane has been detected in that time frame, then computing the difference between each two consecutive positions, then summing up all the differences. Every plane that enters the Italian air space must be tracked, to get every position at which it is found.
 For the mandatory part of the requirement, this computation must be done in real time or near real time (with an adequate resolution): older positions are excluded from the computation (for example: the ones older than six hours when considering the six hour representation, the ones older than one hour when considering the one hour representation and so on) and new ones are included. For example, having the positions (p1, t - 1h 5min), (p2, t - 1h), (p3, t - 5m), (p4, t) and the distance traveled in the previous hour d1 updated at time (t - 5m) and computed using p1, p2 and p3, the new distance traveled in the last hour at time t would be (d1 - |p2 - p1| + |p4 - p3|). The alternative to this calculation is to recompute the distance using all the relevant positions.
 For the optional part of the requirement, all the positions and their time of detection must be preserved for thirty days, allowing a batch computation to satisfy the user request of visualizing the metrics for a given time frame in the last thirty days. An alternative to conserve all positions would be to save the aggregated distance for the last hour every time it is computed: this would allow to show the historic data with an hour resolution.
