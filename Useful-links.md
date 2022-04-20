@@ -17,6 +17,7 @@ https://github.com/Gio-R/flink-experiments
 
 ## Similar projects:
 https://github.com/xSNOWM4Nx/react-flight-tracker
+https://www.confluent.io/blog/data-stream-processing-with-kafka-streams-bitrock-and-confluent/
 
 ## To be explored
 https://www.easa.europa.eu/eaer/appendix
