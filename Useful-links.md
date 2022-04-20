@@ -1,7 +1,8 @@
 # Useful links
 
 ## API
-https://opensky-network.org/aircraft-profile?icao24=4ca8f7  
+https://opensky-network.org/aircraft-profile?icao24=4ca8f7
+  
 https://openskynetwork.github.io/opensky-api/
 
 https://atmdata.github.io/sources/
@@ -17,6 +18,7 @@ https://github.com/Gio-R/flink-experiments
 
 ## Similar projects:
 https://github.com/xSNOWM4Nx/react-flight-tracker
+
 https://www.confluent.io/blog/data-stream-processing-with-kafka-streams-bitrock-and-confluent/
 
 ## To be explored
