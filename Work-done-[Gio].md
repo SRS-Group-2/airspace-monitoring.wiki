@@ -30,6 +30,10 @@
 - [security:code] found OWASP dependency check, may be an alternative/addition to dependabot 
 - [general] requirements integration
 
+20/04/2022
+- [security:pipeline] test SAST for Python and Scala on GitHub Actions
+- [architecture] draw basic architecture as discussed together
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
