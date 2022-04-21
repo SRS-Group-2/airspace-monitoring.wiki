@@ -7,6 +7,9 @@ https://openskynetwork.github.io/opensky-api/
 
 https://atmdata.github.io/sources/
 
+## Airports
+https://www.partow.net/miscellaneous/airportdatabase/index.html#Downloads
+
 ### Bounding boxes 
 https://gist.github.com/graydon/11198540
 
