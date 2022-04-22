@@ -132,7 +132,43 @@ This page documents and timelines all the work done by the team on the project.
     - Decided to look into best approaches for scalable real-time data streaming (Al).
     - Assigned Gio-R to look into spin up services approaches for long service requests (polling and streaming data).
 
+# 21st April
+### General:
+- Teams meeting to discuss backend architecture:
+    - Analyzed for each service if it can be isolated from the rest.
+    - Aircraft info can be completely standalone, downloading and hosting the database ourselves seems like a better option (~90 MB). Since no writing happens it can safely be replicated as much as needed.
+    - For distance and co2 (and history) we need to poll states/all each 15-30 secs, and create 5 min increments of distances/emissions.
+    - Aircraft list could be implemented in two ways:
+        - Simply forward request to states/all and compute list of active aircraft from the response.
+        - Keep an up to date list of active aircraft from the existing stream of states/event we already monitor for distance and co2.
+        - Second option has less delay and doesn't add more requests to Opensky, but is always on, even with 0 clients.
+    - Single aircraft position can take from the stream of events made for co2 and distance.
+    - History endpoint is simply the 1h/6h/24h endpoint saving values each hour.
+    - Found out that all flights opensky endpoints contain stale data (calculated in batch at the end of the day), so they are not fit for real-time data.
+    - Sent email to tutor to ask how to proceed.
+    - Tutor answered that we can remove the requirements about takeoff and landing.
+    - Assigned work to do for each person.
 
+# 22nd April
+### General:
+- Teams meeting with tutor:
+    - Tutor retracted requirements about landings and takeoff events.
+    - For Italian bounding box, the general bounding box suffices.
+    - For CO2 it would be nice to make a statistic about most frequent aircraft model, and use that for CO2 estimation.
+    - Otherwise best effort for CO2 is ok
+    - If we can we should try to see if we can expose the stream to the public, if it can be done in a secure way. Fall back to websocket otherwise. Websocket for browser anyways.
+    - Tutor liked more splitting events for each airplane, but we should see which version is better.
+    - Workload: 
+        - Scalability should be mostly theoretic considering the constraints of our free resources.
+        - We create our software, then analyze the limits and find what would be the best way to improve scalability after that.
+        - Some numbers to go from:
+            - Around 1000 clients, a few hundreds concurrent (300-400).
+            - For sure less than 100 000 peak.
+    - Reliability:
+        - Same concept, work best effort, mostly consider theoretically where to replicate and which could be the week links and single point of failure.
+    - No particular suggestion for PUB/SUB vs Streaming.
+    - No particular suggestion for database, but mysql and postgres should work fine.
+    - For list of current active flight a single request should be fine, no need to create a stream here.
 
 # xxth April
 ### General:
