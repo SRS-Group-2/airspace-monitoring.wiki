@@ -48,7 +48,10 @@
 | /aircraft/{code}/position | GET/websocket | - | current_position | current position of queried aircraft |
 | /aircraft/{code}/info  | GET | - | registration country, model, operator, registration number of queried aircraft | |
 
+Old:
 
+| Endpoint | Method   | Parameters | Values   | Data needed |
+| -------- | -------- | ---------- | -------- | -- |
 | /airports | GET | - | array of <icao24, name(?)> | database (could be static, e.g. from wikipedia) of Italian airports|
 | /airports/{code}/takeoffs | GET/websocket | - | array of <icao24, timestamp> | list of planes departed in the last x time (short as possible) from y airport |
 | /airports/{code}/landings | GET/websocket | - | array of <icao24, timestamp> | list of planes arrived in the last x time (short as possible) to y airport  |
