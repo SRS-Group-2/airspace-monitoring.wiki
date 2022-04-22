@@ -7,11 +7,11 @@
 4. Provide a list of aircraft currently in the Italian airspace.
 5. Provide a stream of coordinates of a specified aircraft in Italian airspace.
 6. ~Provide a list of Italian airports:~
-    ~- icao24,~
-    ~- name (IATA)~
+    - ~icao24,~
+    - ~name (IATA)~
 7. ~Provide a stream of events filterable by (Italian) airport:~ 
-    ~- takeoffs, 
-    ~- landings.~
+    - ~takeoffs, 
+    - ~landings.~
 8. Provide information regarding a specified aircraft in Italian airspace:
     - registration country,
     - operator,
