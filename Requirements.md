@@ -10,7 +10,7 @@
     - ~icao24,~
     - ~name (IATA)~
 7. ~Provide a stream of events filterable by (Italian) airport:~ 
-    - ~takeoffs, 
+    - ~takeoffs,~ 
     - ~landings.~
 8. Provide information regarding a specified aircraft in Italian airspace:
     - registration country,
