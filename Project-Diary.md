@@ -151,7 +151,7 @@ This page documents and timelines all the work done by the team on the project.
 
 # 22nd April
 ### General:
-- Teams meeting with tutor:
+- Teams meeting with tutor (Al, enri, nico):
     - Tutor retracted requirements about landings and takeoff events.
     - For Italian bounding box, the general bounding box suffices.
     - For CO2 it would be nice to make a statistic about most frequent aircraft model, and use that for CO2 estimation.
@@ -169,6 +169,8 @@ This page documents and timelines all the work done by the team on the project.
     - No particular suggestion for PUB/SUB vs Streaming.
     - No particular suggestion for database, but mysql and postgres should work fine.
     - For list of current active flight a single request should be fine, no need to create a stream here.
+- Al, enri, Nico:
+    - Looked into how to create api server in scala, tried a tutorial.
 
 # xxth April
 ### General:
