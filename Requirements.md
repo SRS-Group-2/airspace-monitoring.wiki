@@ -22,7 +22,7 @@
 1. Show cumulative distance traveled by planes in the Italian airspace in the last: 1h, 6h, 24h.
 2. Show cumulative CO2 produced (estimated) by planes in the Italian airspace in the last: 1h, 6h, 24h.
 3. Show historic values of cumulative distance and cumulative CO2 emission statistics for a selectable interval of time, within the last 30 days. Historic values are daily/hourly values.
-4. Show a real-time list of events, filterable by Italian airport, regarding: departures, arrivals.
+4. ~Show a real-time list of events, filterable by Italian airport, regarding: departures, arrivals.~
 5. Show real-time position (as simple coordinates) of a user queried aircraft while inside the Italian airspace.
 6. Show details regarding a user queried aircraft:
     - registration country,
