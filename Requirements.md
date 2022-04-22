@@ -6,10 +6,10 @@
 3. Provide historic values of cumulative distance and cumulative CO2 emission statistics for a selectable interval of time, within the last 30 days. Historic values are daily/hourly values.
 4. Provide a list of aircraft currently in the Italian airspace.
 5. Provide a stream of coordinates of a specified aircraft in Italian airspace.
-6. Provide a list of Italian airports:
+6. ~Provide a list of Italian airports:~
     - icao24,
     - name (IATA)
-7. Provide a stream of events filterable by (Italian) airport: 
+7. ~Provide a stream of events filterable by (Italian) airport:~ 
     - takeoffs, 
     - landings.
 8. Provide information regarding a specified aircraft in Italian airspace:
