@@ -172,6 +172,21 @@ This page documents and timelines all the work done by the team on the project.
 - Al, enri, Nico:
     - Looked into how to create api server in scala, tried a tutorial.
 
+# 23rd April
+### Al, Grik:
+- Investigated scala frameworks for rest API.
+- Tried using AKKA HTTP, but found it very difficult to understand for people who are not familiar with scala actors already.
+- Looked at other options:
+    - Nodejs slowest, scala ok, go faster, rust op.
+    - Rust not really mature (missing libraries and support), harder to code.
+    - Go easy, fast, but has pointers (yikes)
+- Tried implementing a Rest API server in GO with Gin framework. 
+    - Extremely simple and short code, easy to understand. Fast to implement. 
+    - Go tooling looks easy and solid: `go get .` `go run .`
+- Looked into mySQL as database for aircraft info:
+    - Best solution seems to be to directly learn to use the docker container with the database.
+    - Need to learn how to store persistent data on Google Cloud. 
+
 # xxth April
 ### General:
 ### Al:
