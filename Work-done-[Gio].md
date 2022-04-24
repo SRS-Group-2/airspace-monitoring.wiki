@@ -31,8 +31,16 @@
 - [general] requirements integration
 
 20/04/2022
-- [security:pipeline] test SAST for Python and Scala on GitHub Actions
+- [security:pipeline] test SAST for Python, Scala and JS on GitHub Actions
 - [architecture] draw basic architecture as discussed together
+
+23/04/2022
+- [code] start implementing basic web UI
+- [security:code] add CodeQL scanning in pipeline
+
+24/04/2022
+- [code] implement basic web UI
+- [security:code] add Semgrep scanning in pipeline
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
