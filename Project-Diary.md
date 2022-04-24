@@ -132,6 +132,14 @@ This page documents and timelines all the work done by the team on the project.
     - Decided to look into best approaches for scalable real-time data streaming (Al).
     - Assigned Gio-R to look into spin up services approaches for long service requests (polling and streaming data).
 
+# 20th April
+### Gio-R
+- test SAST for Python, Scala and JS on GitHub Actions
+   - FindSecBugs for Java and Scala is really rich
+   - bandit works well for Python
+   - CodeQL is inferior to the language specific tools
+- draw basic architecture as discussed together
+
 # 21st April
 ### General:
 - Teams meeting to discuss backend architecture:
@@ -185,7 +193,19 @@ This page documents and timelines all the work done by the team on the project.
     - Go tooling looks easy and solid: `go get .` `go run .`
 - Looked into mySQL as database for aircraft info:
     - Best solution seems to be to directly learn to use the docker container with the database.
-    - Need to learn how to store persistent data on Google Cloud. 
+    - Need to learn how to store persistent data on Google Cloud.
+### Gio-R
+- start implementing basic web UI
+- add CodeQL scanning in pipeline 
+   - it's really basic, but it shows the most important errors
+
+# 24th April
+### Gio-R
+- implement basic web UI
+- add Semgrep scanning in pipeline, with various security rules and rules for JS
+   - Semgrep is used by Gitlab in their CI, it seems to work well for JS
+
+
 
 # xxth April
 ### General:
