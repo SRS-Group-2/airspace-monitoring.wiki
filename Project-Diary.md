@@ -200,11 +200,17 @@ This page documents and timelines all the work done by the team on the project.
    - it's really basic, but it shows the most important errors
 
 # 24th April
+### General:
+- Decided to use Google Could Platform:
+    - More free-tier offerings than azure.
+    - Good GO language integration.
+    - Lots of tutorials and rich documentation.
 ### Gio-R
-- implement basic web UI
+- implement basic web UI (node, express)
 - add Semgrep scanning in pipeline, with various security rules and rules for JS
    - Semgrep is used by Gitlab in their CI, it seems to work well for JS
-
+### Al
+- Added dev container configuration for basic web ui.
 
 
 # xxth April
