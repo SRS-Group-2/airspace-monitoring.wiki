@@ -40,7 +40,8 @@
 
 24/04/2022
 - [code] implement basic web UI
-- [security:code] add Semgrep scanning in pipeline
+- [security:code] add Semgrep and FindSecBugs scanning in pipeline
+- [code] implement basic Flink job reading from OpenSky API
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
@@ -49,3 +50,4 @@ Future plans:
 - set up accounts for each service
 - choose tools from identified ones
 - [security:code] prepare list of good coding security practices
+- [code] look up for Flink high availability
