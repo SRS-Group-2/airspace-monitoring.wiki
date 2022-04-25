@@ -212,6 +212,37 @@ This page documents and timelines all the work done by the team on the project.
 ### Al
 - Added dev container configuration for basic web ui.
 
+# 25th April
+### General:
+- Teams meeting with everyone:
+    - Locked google as the cloud platform.
+    - Decided to use Flink for the backend (tutor taught us how to use it and has all the features we need)
+    - Very likely to use Google PUB/SUB service for messages as it's provided by google, has good free plan, and has integration for almost any language.
+    - Very likely to use golang with gin for REST API servers.
+        - most of us are familiar with the language
+        - very easy to use and read
+        - good performance and easy API framework with gin
+    - Need to investigate go -> pub/sub integration
+    - Need to investigate go -> websocket integration
+    - Need to investigate how to actually deploy containers and APIs on google cloud.
+    - Al and Grik will start implementing the API enpoints in GO.
+    - Nico will start working to set up the flink source from the opensky API (Gio-R already started).
+    - Gio-R and enri will investigate deployment and pipeline setup for google cloud.
+### Al, Grik:
+- Finished implementing aircraft/info enpoint in go:
+    - Created sqlite database from the CSV file.
+    - Created enpoint `aircraft/<icao24>/info`
+    - Checked input value if it is 6char icao24.
+    - Queried db for info.
+    - Returned info in json format:
+        - icao24
+        - manufacturername
+        - model
+        - registration
+        - serialnumber
+    - Return 406 invalid parameter if passed icao24 isn't 6 characters long.
+    - Return 404 not found if database query didn't find the icao24.
+
 
 # xxth April
 ### General:
