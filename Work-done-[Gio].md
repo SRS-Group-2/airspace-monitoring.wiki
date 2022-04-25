@@ -50,4 +50,5 @@ Future plans:
 - set up accounts for each service
 - choose tools from identified ones
 - [security:code] prepare list of good coding security practices
-- [code] look up for Flink high availability
+- [code] look up for Flink high availability -> states_source is a single point of failure
+- [code] make used bounding boxes configurable (read from file when starting?), to make the service extendable to other nations
