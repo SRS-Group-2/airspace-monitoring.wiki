@@ -180,10 +180,10 @@ This page documents and timelines all the work done by the team on the project.
 ### Al, enri, Nico:
     - Looked into how to create api server in scala, tried a tutorial.
 ### enri, nico:
-    - Looked for main differences between Azure Cloud Service and Google Cloud Platform:
-        - Found out that the former is cheapier in terms of general pricing, but it gives less services in the free plan.
-        - Found out that Google Cloud Platform provides in the free plan all is needed to build the system and that might not be necessary to use extra credits.
-        - Analyzed GCP pricing.
+- Looked for main differences between Azure Cloud Service and Google Cloud Platform:
+    - Found out that the former is cheapier in terms of general pricing, but it gives less services in the free plan.
+    - Found out that Google Cloud Platform provides in the free plan all is needed to build the system and that might not be necessary to use extra credits.
+    - Analyzed GCP pricing.
 
 # 23rd April
 ### Al, Grik:
