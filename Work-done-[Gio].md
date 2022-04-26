@@ -43,6 +43,9 @@
 - [security:code] add Semgrep and FindSecBugs scanning in pipeline
 - [code] implement basic Flink job reading from OpenSky API
 
+26/04/2022
+- [pipeline] set up basic pipeline with build and deploy to gcp
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
