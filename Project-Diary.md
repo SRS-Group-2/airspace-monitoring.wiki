@@ -250,8 +250,8 @@ This page documents and timelines all the work done by the team on the project.
 
 # 26th April
 ### nico:
--Unified source message in flink component.
--Looked for more information about how to link Flink with Google Pub/Sub:
+- Unified source message in flink component.
+- Looked for more information about how to link Flink with Google Pub/Sub:
     - Found out that it is possibile to use PubSubSink, already implemented in Flink.
     - Need to define a way of serialize data that are sent to Pub/Sub, in particular the choice is between JSON and AVRO.
 
