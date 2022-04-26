@@ -178,7 +178,7 @@ This page documents and timelines all the work done by the team on the project.
     - No particular suggestion for database, but mysql and postgres should work fine.
     - For list of current active flight a single request should be fine, no need to create a stream here.
 ### Al, enri, Nico:
-    - Looked into how to create api server in scala, tried a tutorial.
+- Looked into how to create api server in scala, tried a tutorial.
 ### enri, nico:
 - Looked for main differences between Azure Cloud Service and Google Cloud Platform:
     - Found out that the former is cheapier in terms of general pricing, but it gives less services in the free plan.
@@ -247,6 +247,14 @@ This page documents and timelines all the work done by the team on the project.
         - serialnumber
     - Return 406 invalid parameter if passed icao24 isn't 6 characters long.
     - Return 404 not found if database query didn't find the icao24.
+
+# 26th April
+### nico:
+-Unified source message in flink component.
+-Looked for more information about how to link Flink with Google Pub/Sub:
+    - Found out that it is possibile to use PubSubSink, already implemented in Flink.
+    - Need to define a way of serialize data that are sent to Pub/Sub, in particular the choice is between JSON and AVRO.
+
 
 
 # xxth April
