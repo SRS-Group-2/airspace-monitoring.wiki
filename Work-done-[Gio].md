@@ -48,6 +48,7 @@
 
 27/04/2022
 - [security:pipeline] add container scan
+- [pipeline] improve pipeline to run only on main for changed services
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
