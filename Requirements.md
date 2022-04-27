@@ -7,10 +7,10 @@
 4. Provide a list of aircraft currently in the Italian airspace.
 5. Provide a stream of coordinates of a specified aircraft in Italian airspace.
 6. Provide information regarding a specified aircraft in Italian airspace:
-    - registration country,
-    - operator,
+    - manufacturer name,
+    - model,
     - registration number,
-    - model
+    - serial number.
 
 ### Dashboard requirements:
 1. Show cumulative distance traveled by planes in the Italian airspace in the last: 1h, 6h, 24h.
@@ -18,10 +18,10 @@
 3. Show historic values of cumulative distance and cumulative CO2 emission statistics for a selectable interval of time, within the last 30 days. Historic values are daily/hourly values.
 4. Show real-time position (as simple coordinates) of a user queried aircraft while inside the Italian airspace.
 5. Show details regarding a user queried aircraft:
-    - registration country,
-    - operator,
+    - manufacturer name,
+    - model,
     - registration number,
-    - model.
+    - serial number.
 
 ### Optional requirements:
 - Dashboard 30d history:
