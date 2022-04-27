@@ -44,7 +44,10 @@
 - [code] implement basic Flink job reading from OpenSky API
 
 26/04/2022
-- [pipeline] set up basic pipeline with build and deploy to gcp
+- [pipeline] set up basic pipeline with build and deploy to gcp with Enri
+
+27/04/2022
+- [security:pipeline] add container scan
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
