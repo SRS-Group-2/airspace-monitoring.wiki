@@ -266,6 +266,23 @@ This page documents and timelines all the work done by the team on the project.
 - Started looking into bigquery usage from go.
 - Decided to tackle co2 and distance history enpoint service the next day.
 
+# 27th April
+### General:
+- Discussed repo configuration: 
+    - One develop branch, one production branch.
+    - Some temporary feature branches.
+    - Each service in its folder under backend/service-name
+- Found how to make talisman ignore go.sum file (scopeconfig: - scope: go)
+### Al, Grik:
+- Investigated how to use google bigquery service.
+- Created dataset and table with test values.
+- Implemented go application to calculate the sum of the distance/co2 from values in the table.
+- Problem: On very low workload (sum of 3 values) response time was 2.15 seconds. 
+- Way too slow for what it needs to do. 
+- Bigquery might not be ideal for fast responses, more for slow massive data queries. 
+- Decided to try Cloud mySQL offered by google:
+    - Google hosted container running mysql server, everything managed by them.
+    - Have to learn how to put data in and how to interact wit it form other containers or from local.
 
 # xxth April
 ### General:
