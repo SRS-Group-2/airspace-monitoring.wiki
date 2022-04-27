@@ -254,7 +254,17 @@ This page documents and timelines all the work done by the team on the project.
 - Looked for more information about how to link Flink with Google Pub/Sub:
     - Found out that it is possibile to use PubSubSink, already implemented in Flink.
     - Need to define a way of serialize data that are sent to Pub/Sub, in particular the choice is between JSON and AVRO.
-
+### Al, Grik:
+- Created multistage dockerfile for production aircraft/info service container (~90Mb with embedded database)
+- Looked into alpine vs distroless vs scratch:
+    - Alpine is a distro, but uses muslibc as c std library, which reportedly can be much slower than libc.
+    - Distroless and scratch are basically the same distroless have some very basic things like certs.
+    - Distroless are like 1Mb bigger than scratch if at all.
+    - We ended up using distroless for go since it can be compiled in native (no jvm or runtime needed).
+- Made port and release mode settable from environment.
+- Created devcontainer for other developers to use.
+- Started looking into bigquery usage from go.
+- Decided to tackle co2 and distance history enpoint service the next day.
 
 
 # xxth April
