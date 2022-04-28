@@ -52,6 +52,7 @@
 
 28/04/2022
 - [pipeline, security:code] add pipeline for code analysis to develop
+- [security:code] add instructions to run scan locally
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
