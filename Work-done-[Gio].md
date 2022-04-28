@@ -50,6 +50,9 @@
 - [security:pipeline] add container scan
 - [pipeline] improve pipeline to run only on main for changed services
 
+28/04/2022
+- [pipeline, security:code] add pipeline for code analysis to develop
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
