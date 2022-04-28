@@ -305,7 +305,7 @@ This page documents and timelines all the work done by the team on the project.
 ### nico:
 -Managed to link the flink pipeline to the pubsub emulator.
 -Managed to receive states messages from the source through the pubsub emulator.
--The flink now only need to be adapted to the real google cloud.
+-The flink pipeline now only need to be adapted to the real google cloud.
 
 # xxth April
 ### General:
