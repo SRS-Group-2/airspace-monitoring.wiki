@@ -297,6 +297,8 @@ This page documents and timelines all the work done by the team on the project.
 - Added instructions on how to generate the database.
 - Improved a couple of things in the dockerfile and response json.
 - Merged feature/aircraft_info into develop branch.
+- Updated go dependencies to try to mitigate a vulnerability (crypto).
+- Changed distroless image to try to mitigate glibc vulnerability.
 ### Al, Grik:
 - Started implementing distance/co2 history endpoint in go with bigquery as temp database.
 - Bigquery was uncooperative both for authentication and returned value format.
