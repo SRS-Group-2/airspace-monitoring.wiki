@@ -284,10 +284,10 @@ This page documents and timelines all the work done by the team on the project.
     - Google hosted container running mysql server, everything managed by them.
     - Have to learn how to put data in and how to interact wit it form other containers or from local.
 ### nico:
--Added json serializer.
--Investigated how to use pubsub as a sink for the flink pipeline.
--Investigated and installed pubsub emulator on local machine for testing.
--Made some trials with pubsub emulator.
+- Added json serializer.
+- Investigated how to use pubsub as a sink for the flink pipeline.
+- Investigated and installed pubsub emulator on local machine for testing.
+- Made some trials with google pubsub emulator.
 
 # 28th April
 ### Al:
@@ -303,9 +303,9 @@ This page documents and timelines all the work done by the team on the project.
 - Decided to look into setting up a mySQL db on google's cloud SQL service.
 - Pushed work done so far.
 ### nico:
--Managed to link the flink pipeline to the pubsub emulator.
--Managed to receive states messages from the source through the pubsub emulator.
--The flink pipeline now only need to be adapted to the real google cloud.
+- Managed to link the flink pipeline to the pubsub emulator.
+- Managed to receive states messages from the source through the pubsub emulator.
+- The flink pipeline now only need to be adapted to the real google cloud.
 
 # xxth April
 ### General:
