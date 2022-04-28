@@ -284,6 +284,20 @@ This page documents and timelines all the work done by the team on the project.
     - Google hosted container running mysql server, everything managed by them.
     - Have to learn how to put data in and how to interact wit it form other containers or from local.
 
+# 28th April
+### Al:
+- Added talisman (precommit hook check) exclusions for go and node common files (go.sum)
+- Rebuilt aircraft_info database to exclude from the table all superfluous data. 
+- aircraft/info production image is now ~50Mb down from ~100Mb.
+- Added instructions on how to generate the database.
+- Improved a couple of things in the dockerfile and response json.
+- Merged feature/aircraft_info into develop branch.
+### Al, Grik:
+- Started implementing distance/co2 history endpoint in go with bigquery as temp database.
+- Bigquery was uncooperative both for authentication and returned value format.
+- Decided to look into setting up a mySQL db on google's cloud SQL service.
+- Pushed work done so far.
+
 # xxth April
 ### General:
 ### Al:
