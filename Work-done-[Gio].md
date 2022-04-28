@@ -53,6 +53,7 @@
 28/04/2022
 - [pipeline, security:code] add pipeline for code analysis to develop
 - [security:code] add instructions to run scan locally
+- [security:pipeline] start looking to security hardening of workflow
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
