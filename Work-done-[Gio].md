@@ -56,6 +56,10 @@
 - [security:pipeline] start looking to security hardening of workflow
 - [pipeline] improve/fix pipeline to run only on main for changed services
 
+29/04/2022
+- [pipeline] refactor workflows, fix workflow for Pr
+- [security:pipeline] look up hardening
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
