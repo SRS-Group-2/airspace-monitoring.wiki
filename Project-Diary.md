@@ -309,6 +309,38 @@ This page documents and timelines all the work done by the team on the project.
 - Managed to receive states messages from the source through the pubsub emulator.
 - The flink pipeline now only need to be adapted to the real google cloud.
 
+# 29th April
+### General:
+- Meeting on Teams:
+    - Nico explained what he implemented on the flink data source side (polling opensky) and how it works.
+    - Al and Grik explained how the go enpoint services work and were implemented so far.
+    - Gio-R explained how the security and deployment pipeline works so far.
+    - Discussed about not using bigquery and possible alternatives: 
+        - CloudSQL witch a cost around 30$/month but storage and reliability are handled.
+        - Container image with MySql database, need to find actual cloud storage (Google could storage?), need to manage reliability etc ourselves.
+        - Other databases with built in reliability features like cassandra, same issue for actual storage, we need to setup the containers running it.
+        - Firebase, Grik has already used it and is familiar with it, google service with free plan under number of requests. Better performance than bigquery. Data saving schema looks nice for use case.
+    - Better defined the history API enpoint interface:
+        - airspace/history?time=1h, 6h, 24h
+        - airspace/history?from=UNIX&to=UNIX&resolution=1h, 1d
+        - ?type=co2, distance
+    - Discussed moving to trello for project board, due to trello offering phone app for mobile access.
+    - Assigned things to do to teams:
+        - Nico & enri:
+            -  scala flink aggregation of distance and co2 every 5 minutes.
+            -  decide which db to use depending on flink sink compatibility and general comparison.
+        - Al & Grik:
+            - continue implementing go API enpoint services, particularly aircraft list using pubsub.
+        - Gio-R:
+            - Continue work on deployment and security pipelines.
+    - Decided to not meet in person because we currently didn't have questions for the tutor and had different tasks to handle already.
+        
+### Al & Grik:
+- Learned how cloud pubsub works and how to create a subscription from go.
+- Installed pubsub emulator for later testing of the application.
+- Started go aircraft_list endpoint implementation. 
+- Looked a bit into firebase as possible nosql database solution for 5 minutes distance and co2 data.
+
 # xxth April
 ### General:
 ### Al:
