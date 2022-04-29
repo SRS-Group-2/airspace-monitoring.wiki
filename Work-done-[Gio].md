@@ -54,6 +54,7 @@
 - [pipeline, security:code] add pipeline for code analysis to develop
 - [security:code] add instructions to run scan locally
 - [security:pipeline] start looking to security hardening of workflow
+- [pipeline] improve/fix pipeline to run only on main for changed services
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
