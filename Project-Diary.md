@@ -341,6 +341,13 @@ This page documents and timelines all the work done by the team on the project.
 - Started go aircraft_list endpoint implementation. 
 - Looked a bit into firebase as possible nosql database solution for 5 minutes distance and co2 data.
 
+# 30th April
+### Grik:
+- Created Db on Firebase:
+    - Crated the Collection airpace with the Document History, History Doc has six field of each of the requirments requests, the History Doc contains the Collection History where inside there are a Document for each records that we have to write on DB every 5 minutes.
+- Implemented the specific reading and writing function related to the aircraft_history endpoint.
+- Calculeted the response time of the Query on DB -> min 50ms, max 90ms, this result seems good.
+
 # xxth April
 ### General:
 ### Al:
