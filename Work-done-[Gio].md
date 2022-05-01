@@ -61,7 +61,9 @@
 - [security:pipeline] look up hardening
 
 30/04/2022
-- [pipeline] Add ignore-unfixed to Trivy container scan (by using Trivy action instead of Azure)
+- [security:pipeline] Add ignore-unfixed to Trivy container scan (by using Trivy action instead of Azure)
+- [security:pipeline] Add Dockle scan
+- [security:pipeline, security:code] Add Spotbugs check for Maven projects
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
