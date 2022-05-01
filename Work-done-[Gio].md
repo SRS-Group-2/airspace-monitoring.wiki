@@ -57,8 +57,11 @@
 - [pipeline] improve/fix pipeline to run only on main for changed services
 
 29/04/2022
-- [pipeline] refactor workflows, fix workflow for Pr
+- [pipeline] refactor workflows, fix workflow for pr
 - [security:pipeline] look up hardening
+
+30/04/2022
+- [pipeline] Add ignore-unfixed to Trivy container scan (by using Trivy action instead of Azure)
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
