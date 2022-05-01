@@ -62,6 +62,8 @@
 
 30/04/2022
 - [security:pipeline] Add ignore-unfixed to Trivy container scan (by using Trivy action instead of Azure)
+
+01/05/2022
 - [security:pipeline] Add Dockle scan
 - [security:pipeline, security:code] Add Spotbugs check for Maven projects
 
