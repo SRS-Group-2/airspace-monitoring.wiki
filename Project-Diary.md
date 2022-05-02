@@ -342,13 +342,28 @@ This page documents and timelines all the work done by the team on the project.
 - Looked a bit into firebase as possible nosql database solution for 5 minutes distance and co2 data.
 
 # 30th April
+### General:
+- Discussed architecture for co2 and distance and concluded to:
+    - To try to run the stream computation on the same flink cluster as the one generating the stream
+    - Keep the two components separate enough to allow separate deployability
 ### Grik:
 - Created Db on Firebase:
     - Crated the Collection airpace with the Document History, History Doc has six field of each of the requirments requests, the History Doc contains the Collection Records where inside there are a Document (atm with unix timestamp ID) for each records that we have to write on DB every 5 minutes.
 - Implemented the specific reading and writing function related to the aircraft_history endpoint.
 - Calculeted the response time of the Query on DB -> min 50ms, max 90ms, this result seems good.
 
-# xxth April
+# 1st May
+### Al, Grik:
+- Implemented reusable go functions to subscribe to Cloud PubSub topic.
+- Implemented the pubsub listener in a gorutine that will update the internal list (protected by read/write lock).
+- Implemented GET /airspace/aircraft/list handler that forwards internal list.
+- Made configuration defined by environment variables.
+- Learned how to use the PubSub Emulator.
+- Modified pubsub emulator to publish the needed messages.
+- Successfully tested the aircraft_list endpoint using the emulator.
+- Started writing the multistage dockerfile for deployment but it's missing some stuff related to google secret management.
+
+# xxth May
 ### General:
 ### Al:
 ### Gio-R:
