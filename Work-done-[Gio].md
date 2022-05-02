@@ -67,6 +67,10 @@
 - [security:pipeline] Add Dockle scan
 - [security:pipeline, security:code] Add Spotbugs check for Maven projects
 
+02/05/2022
+- [security:pipeline] fix Java code analysis
+- [security] start threat modeling
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
