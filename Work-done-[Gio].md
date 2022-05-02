@@ -70,6 +70,7 @@
 02/05/2022
 - [security:pipeline] fix Java code analysis
 - [security] start threat modeling
+- [pipeline] look up Terraform
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
