@@ -389,6 +389,51 @@ This page documents and timelines all the work done by the team on the project.
         - Use a websocket based pubsub solution like SocketCluster and have two go services, one that does the splitting, one that does the subscribing for the clients.
         - Use a library or implement our own websocket based pubsub server in go and handle everything on that service (no need to send 300msg/15 seconds on network)
 
+# 3rd May
+### General:
+- General meeting on teams:
+    - Shared the work done by each sub team (Al+Grik, enri+nico, Gio-R)
+    - Discussed about the database choices that we have (basically see previous day).
+        - Decided in the end to try to use firebase:
+            - Doesn't support summing data database side
+            - Requires cloud functions to aggregate data and housekeeping
+            - May not have ready FLINK sink
+            - Is scalable out of the box
+            - We don't need to handle the storage
+            - Has very generous free tier
+            - Is BASE rather than ACID which is what we need.
+        - Need to define a schema for the data (historic co2 and distance data)
+        - Find how to sink flink onto it.
+        - Find how to could functions work.
+    - Discussed about kubernetes and Terraform:
+        - Cloud Run actually already does most of what kubernetes offers.
+        - Kubernetes doesn't have initial free stuff from cloud run.
+        - Terraform allows to do infrastructure config and setup on a higher level
+        - Terraform isn't as popular as kubernetes, less professional interest in learning it.
+        - From experience of Gio-R kubernetes can be rather hard to learn and work with.
+        - Decided to use Cloud Run with terraform config for now, 
+        - If we still have time in the end we can think about moving to kubernetes.
+    - Discussed how to handle real-time aircraft positions:
+        - Agreed that simplest solution is for:
+            - Flink split current positions into 1 message for each aircraft 
+            - Tag each message with an attribute containing the icao24 of the aircraft
+            - Sink all messages on pubsub on a single topic every 15 seconds
+            - Go Aircraft Position service will listen to client requests
+            - Filter the pubsub messages by the Icao it is currently interested in
+            - Use websockets to forward the received messages to the clients.
+        - Problem: pubsub counts small msgs as 1Kb for billing,
+        - 400 msg/15s * 1Kb. In 5 days we go over the 10GB free tier.
+        - Costs are 40$ per TiB so not really prohibitive.
+    - Discussed potential ways to handle realtime-history (1h, 6h, 24h):
+        - Idea is to have Flink use windows to output the updated values every 5 minutes onto pubsub.
+        - Go just listens to updated values from pubsub and return those to clients when requested.
+        - Problem with 24h window loosing all data if flink goes down.
+        - Pubsub can be set to retain 5m messages for 24h even when already aked.
+        - Publish 5min data to pubsub and consume it from for the 1h,6h,24h windows.
+        - If a window goes down use the seek feature of pubsub to replay messages from the last hour etc
+        - Basically use pubsub to restore state of the big windows.
+        - We can use windows for [1h,1h] and [24h,24h] and sink to database for 30d history (1h and 24h res)
+
 # xxth May
 ### General:
 ### Al:
