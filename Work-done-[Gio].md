@@ -72,6 +72,10 @@
 - [security] start threat modeling
 - [pipeline] look up Terraform, start set up of Terraform (insertion in workflow)
 
+03/05/2022
+- [security] threat modeling
+- [pipeline] continue trials of Terraform
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
