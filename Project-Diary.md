@@ -388,6 +388,14 @@ This page documents and timelines all the work done by the team on the project.
         - Have go receive the complete aircraft msg and leave it to handle everything.
         - Use a websocket based pubsub solution like SocketCluster and have two go services, one that does the splitting, one that does the subscribing for the clients.
         - Use a library or implement our own websocket based pubsub server in go and handle everything on that service (no need to send 300msg/15 seconds on network)
+### Al:
+- Tested Aircraft Info service performance (n req/s):
+    - If invalid icao is requested  (no database access), 48000/5s.
+    - If valid icao is requested, 250/5s. This is ridiculously bad.
+    - Improved database config to set it to immutable and improve cache.
+    - Added database connection pooling to avoid blocking on the single connection from many threads.
+    - Further testing and profiling revealed that bottleneck seems to be scanning the values from the query results into a struct.
+    - Need to try with a different sqlite3 go library (that doesn't follow database/sql interfaces) to see if there are more performance there, or find alternative way to scan.
 
 # 3rd May
 ### General:
