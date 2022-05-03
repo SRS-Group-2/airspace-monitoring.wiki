@@ -74,7 +74,8 @@
 
 03/05/2022
 - [security] threat modeling
-- [pipeline] continue trials of Terraform
+- [pipeline] continue trials of Terraform: add pubsub, add list service
+- [code] modify aircraft_list to use json string instead of json file as credentials
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
