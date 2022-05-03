@@ -363,6 +363,32 @@ This page documents and timelines all the work done by the team on the project.
 - Successfully tested the aircraft_list endpoint using the emulator.
 - Started writing the multistage dockerfile for deployment but it's missing some stuff related to google secret management.
 
+# 2nd May
+### General:
+### Al, Grik:
+- Investigated firebase for operations over multiple data (sum of co2 distance):
+    - Either compute client side pulling all the data
+    - Or keep up to date sum values on database
+    - To update the aggregation values you either do it from the one that is inserting the data in the first place or create a cloud function to do it.
+- Cloud MySQL can be very expensive 170$/month but would be fairly easy to use.
+        - Doesn't really scale well though.
+- Bigquery is simply slow, 2-5 seconds for small datasets (with 5min x 30 days we are around 130Mb). Not usable.
+- There are nosql column oriented databases available for deployment on the marketplace, and some cost around 50$/month. Other around 500$...
+- Hosting our sql image is an option but we still pay the cost of operation and storage, plus have all the management time costs.
+- Best solutions are:
+    - Cloud SQL with attention to costs.
+    - Firebase (basically free) but we pay in client side computations and larger messages.
+    - Marketplace column based nosql, can cost as much as Cloud SQL or more. Still needs time to learn.
+- Fixed aircraft_list environment variables to match the ones used by flink on the other side.
+- Started looking into how to develop aircraft_position streams.
+    - Many issues here. Cloud pubsub doesn't allow to directly connect from web clients (or we didn't find a way and it's explicitly advised against).
+    - Options are:
+        - Have flink create new streams for all aircraft and go just subscribes to the stream and forwards to the client.
+        - Have flink only emit streams for the currently requested aircraft (need to communicate with go service)
+        - Have go receive the complete aircraft msg and leave it to handle everything.
+        - Use a websocket based pubsub solution like SocketCluster and have two go services, one that does the splitting, one that does the subscribing for the clients.
+        - Use a library or implement our own websocket based pubsub server in go and handle everything on that service (no need to send 300msg/15 seconds on network)
+
 # xxth May
 ### General:
 ### Al:
