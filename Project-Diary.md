@@ -442,6 +442,14 @@ This page documents and timelines all the work done by the team on the project.
         - Basically use pubsub to restore state of the big windows.
         - We can use windows for [1h,1h] and [24h,24h] and sink to database for 30d history (1h and 24h res)
 
+# 4th May
+### Al:
+- Studied firestore documentation, concepts, how it works, how to use it effectively etc.
+### Al, Grik:
+- Defined how to store all the data in firestore.
+- Started working on 30d history enpoint that queries firebase to return the 1h and 1d values to user.
+- Implemented most of it, missing iterating over returned documents and forming the json.
+
 # xxth May
 ### General:
 ### Al:
