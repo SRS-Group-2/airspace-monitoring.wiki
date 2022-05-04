@@ -77,6 +77,10 @@
 - [pipeline] continue trials of Terraform: add pubsub, add list service
 - [code] modify aircraft_list to use json string instead of json file as credentials
 
+04/05/2022
+- [pipeline] try to deploy Flink on cloud run, found it is no good
+- [pipeline, infrastructure] set up kubernetes
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
