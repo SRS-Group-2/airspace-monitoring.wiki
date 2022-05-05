@@ -81,6 +81,10 @@
 - [pipeline] try to deploy Flink on cloud run, found it is no good
 - [pipeline, infrastructure] set up kubernetes
 
+
+05/05/2022
+- [pipeline, infrastructure] set up kubernetes
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
