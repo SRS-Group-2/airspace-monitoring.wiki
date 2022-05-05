@@ -450,6 +450,14 @@ This page documents and timelines all the work done by the team on the project.
 - Started working on 30d history enpoint that queries firebase to return the 1h and 1d values to user.
 - Implemented most of it, missing iterating over returned documents and forming the json.
 
+# 5th May
+### Al, Grik:
+- Completed 30d history endpoint using firestore for each query.
+- Tested with google hosted firestore project with success.
+- Added Dockerfile for 30d history go service.
+- Started implementing realtime history (1h,6h,24h) using firestore realtime updates.
+- Changed how realtime history is stored in firestore to use different docuements to improve performance on the go side.
+
 # xxth May
 ### General:
 ### Al:
