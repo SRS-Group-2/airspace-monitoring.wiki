@@ -84,6 +84,7 @@
 
 05/05/2022
 - [pipeline, infrastructure] set up kubernetes
+- [pipeline, infrastructure] set up flink on kubernetes (no ha, session mode)
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
