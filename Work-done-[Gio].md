@@ -91,6 +91,8 @@
 
 07/05/2022
 - [pipeline, infrastructure] refine flink on kubernetes config
+- [pipeline, infrastructure] add all services developed till now to terraform config
+- [pipeline] make terraform apply run always in workflow
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
