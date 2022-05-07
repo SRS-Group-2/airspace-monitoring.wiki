@@ -86,6 +86,12 @@
 - [pipeline, infrastructure] set up kubernetes
 - [pipeline, infrastructure] set up flink on kubernetes (no ha, session mode)
 
+06/05/2022
+- [pipeline, infrastructure] set up flink on kubernetes (no ha, application mode), change to cluster nodes for memory requirements reasons
+
+07/05/2022
+- [pipeline, infrastructure] refine flink on kubernetes config
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
