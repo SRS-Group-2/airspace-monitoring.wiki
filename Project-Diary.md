@@ -458,6 +458,17 @@ This page documents and timelines all the work done by the team on the project.
 - Started implementing realtime history (1h,6h,24h) using firestore realtime updates.
 - Changed how realtime history is stored in firestore to use different docuements to improve performance on the go side.
 
+# 6th May
+### General:
+- Meeting on teams:
+  - Discussed architecture for history calculation and realtime positions:
+    - History calculation for 1h,6h,24h and 1d and 1h intervals will be done in a go service, that will also clean up the db.
+    - Realtime position, flink will send one event for each aircraft, go service will have to create one subscription for each icao
+### Al, Grik:
+- Completed airspace daily history and tested over a live firestore instance.
+- Changed aircraft list to use firestore instead of pubsub as the source of data.
+- Started working on history back facing service in go.
+
 # xxth May
 ### General:
 ### Al:
