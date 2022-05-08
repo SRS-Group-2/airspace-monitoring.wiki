@@ -469,6 +469,16 @@ This page documents and timelines all the work done by the team on the project.
 - Changed aircraft list to use firestore instead of pubsub as the source of data.
 - Started working on history back facing service in go.
 
+# 7th May
+### Al, Grik:
+- Lot of progress done on go history calculator service implementation.
+  - Implemented computing 1h, 6h, 24h values for cold load initialization from database.
+  - Implemented listening to firestore changes to add the new 5minute value to the 3 sums.
+  - Implemented timed job to remove every 5 minutes the values that have gone out of time range.
+  - Implemented cron job to write 1h sums to db every hour.
+  - Started implementing database old value cleanup
+  - Started implementing 1d sum writing to db each day.
+
 # xxth May
 ### General:
 ### Al:
