@@ -93,7 +93,10 @@
 - [pipeline, infrastructure] refine flink on kubernetes config
 - [pipeline, infrastructure] add all services developed till now to terraform config
 - [pipeline] make terraform apply run always in workflow
-- [security:infrastructure] check tf state encryption
+- [security:infrastructure] check tf state encryption (being on Google Storage, it is automatically basically encrypted)
+
+08/05/2022
+- [infrastructure] look at monitoring and logging
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
