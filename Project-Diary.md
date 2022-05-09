@@ -487,6 +487,8 @@ This page documents and timelines all the work done by the team on the project.
   - Implemented database cleanup batched jobs.
   - Added dockerfile for release image
   - Tested and fixed various bugs and did code cleanup.
+- Looked at websocket libraries options for Go.
+- Discussed how to best thread the go aircraft position service.
 
 # xxth May
 ### General:
