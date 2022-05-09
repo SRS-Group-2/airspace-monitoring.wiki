@@ -422,6 +422,11 @@ This page documents and timelines all the work done by the team on the project.
 - [security:pipeline] fix Java code analysis
 - [security] start threat modeling
 - [pipeline] look up Terraform, start set up of Terraform (insertion in workflow)
+### Nico & enri:
+- Added aircraft-list feature with list of aircraft emitted on the pubsub
+- Started working on the State Manager component, found some problems in managing the big message that comes from the state source.
+- Need to change the source of the message or to find a way to manipulate it to make it useful.
+
 
 # 3rd May
 ### General:
@@ -482,6 +487,10 @@ This page documents and timelines all the work done by the team on the project.
 ### Gio-R
 - [pipeline] try to deploy Flink on cloud run, found it is no good
 - [pipeline, infrastructure] set up kubernetes
+### Nico & enri:
+- Managed to change the source message, deleting the Vectors object and sending all the Minimal States one by one.
+- With the Minimal States source, managed to use the flink windows function to aggregate the aircraft list of two minutes of flights, emitting it to the pubsub as it was before.
+- Managed to add the attributes element to the pubsub message of the coordinates, this was possibile changing the PubSubSink class made by google, adding the possibility of insert attributes on each message.
 
 # 5th May
 ### Al, Grik:
@@ -493,6 +502,8 @@ This page documents and timelines all the work done by the team on the project.
 ### Gio-R
 - [pipeline, infrastructure] set up kubernetes
 - [pipeline, infrastructure] set up flink on kubernetes (no ha, session mode)
+### Nico:
+- Started working on the FirebaseSink for the aicraft list, need to use the sink interface to realize a custom one.
 
 # 6th May
 ### General:
@@ -506,6 +517,8 @@ This page documents and timelines all the work done by the team on the project.
 - Started working on history back facing service in go.
 ### Gio-R
 - [pipeline, infrastructure] set up flink on kubernetes (no ha, application mode), change to cluster nodes for memory requirements reasons
+### Nico
+- Managed to realize the firebase sink for the aircraft list component, need to adapt it for the other requirements.
 
 # 7th May
 ### Al, Grik:
@@ -526,6 +539,8 @@ This page documents and timelines all the work done by the team on the project.
 ### Gio-R
 - [infrastructure] look at monitoring and logging
 - [monitoring] start creating monitoring dashboards
+### Nico:
+- Started working on the window functions to realize the aggregation on the 5 minutes bucket.
 
 # 9th May
 ### Al, Grik:
