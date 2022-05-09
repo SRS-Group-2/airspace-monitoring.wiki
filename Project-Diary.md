@@ -479,6 +479,15 @@ This page documents and timelines all the work done by the team on the project.
   - Started implementing database old value cleanup
   - Started implementing 1d sum writing to db each day.
 
+# 9th May
+### Al, Grik:
+- Completed history calculator service implementation.
+  - Implemented 1d job handler to write 1d sum
+  - Fixed various things that didn't work with the cron jobs
+  - Implemented database cleanup batched jobs.
+  - Added dockerfile for release image
+  - Tested and fixed various bugs and did code cleanup.
+
 # xxth May
 ### General:
 ### Al:
