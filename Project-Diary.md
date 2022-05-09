@@ -247,6 +247,10 @@ This page documents and timelines all the work done by the team on the project.
         - serialnumber
     - Return 406 invalid parameter if passed icao24 isn't 6 characters long.
     - Return 404 not found if database query didn't find the icao24.
+### Gio-R
+- [code] implement basic web UI
+- [security:code] add Semgrep and FindSecBugs scanning in pipeline
+- [code] implement basic Flink job reading from OpenSky API
 
 # 26th April
 ### nico:
@@ -265,6 +269,8 @@ This page documents and timelines all the work done by the team on the project.
 - Created devcontainer for other developers to use.
 - Started looking into bigquery usage from go.
 - Decided to tackle co2 and distance history enpoint service the next day.
+### Gio-R, enri
+- [pipeline] set up basic pipeline with build and deploy to gcp
 
 # 27th April
 ### General:
@@ -288,6 +294,9 @@ This page documents and timelines all the work done by the team on the project.
 - Investigated how to use pubsub as a sink for the flink pipeline.
 - Investigated and installed pubsub emulator on local machine for testing.
 - Made some trials with google pubsub emulator.
+### Gio-R
+- [security:pipeline] add container scan
+- [pipeline] improve pipeline to run only on main for changed services
 
 # 28th April
 ### Al:
@@ -308,6 +317,11 @@ This page documents and timelines all the work done by the team on the project.
 - Managed to link the flink pipeline to the pubsub emulator.
 - Managed to receive states messages from the source through the pubsub emulator.
 - The flink pipeline now only need to be adapted to the real google cloud.
+### Gio-R
+- [pipeline, security:code] add pipeline for code analysis to develop
+- [security:code] add instructions to run scan locally
+- [security:pipeline] start looking to security hardening of workflow
+- [pipeline] improve/fix pipeline to run only on main for changed services
 
 # 29th April
 ### General:
@@ -340,6 +354,9 @@ This page documents and timelines all the work done by the team on the project.
 - Installed pubsub emulator for later testing of the application.
 - Started go aircraft_list endpoint implementation. 
 - Looked a bit into firebase as possible nosql database solution for 5 minutes distance and co2 data.
+### Gio-R
+- [pipeline] refactor workflows, fix workflow for pr
+- [security:pipeline] look up hardening
 
 # 30th April
 ### General:
@@ -351,6 +368,8 @@ This page documents and timelines all the work done by the team on the project.
     - Crated the Collection airpace with the Document History, History Doc has six field of each of the requirments requests, the History Doc contains the Collection Records where inside there are a Document (atm with unix timestamp ID) for each records that we have to write on DB every 5 minutes.
 - Implemented the specific reading and writing function related to the aircraft_history endpoint.
 - Calculeted the response time of the Query on DB -> min 50ms, max 90ms, this result seems good.
+### Gio-R
+- [security:pipeline] Add ignore-unfixed to Trivy container scan (by using Trivy action instead of Azure)
 
 # 1st May
 ### Al, Grik:
@@ -362,6 +381,9 @@ This page documents and timelines all the work done by the team on the project.
 - Modified pubsub emulator to publish the needed messages.
 - Successfully tested the aircraft_list endpoint using the emulator.
 - Started writing the multistage dockerfile for deployment but it's missing some stuff related to google secret management.
+### Gio-R
+- [security:pipeline] Add Dockle scan
+- [security:pipeline, security:code] Add Spotbugs check for Maven projects
 
 # 2nd May
 ### General:
@@ -396,6 +418,10 @@ This page documents and timelines all the work done by the team on the project.
     - Added database connection pooling to avoid blocking on the single connection from many threads.
     - Further testing and profiling revealed that bottleneck seems to be scanning the values from the query results into a struct.
     - Need to try with a different sqlite3 go library (that doesn't follow database/sql interfaces) to see if there are more performance there, or find alternative way to scan.
+### Gio-R
+- [security:pipeline] fix Java code analysis
+- [security] start threat modeling
+- [pipeline] look up Terraform, start set up of Terraform (insertion in workflow)
 
 # 3rd May
 ### General:
@@ -441,6 +467,10 @@ This page documents and timelines all the work done by the team on the project.
         - If a window goes down use the seek feature of pubsub to replay messages from the last hour etc
         - Basically use pubsub to restore state of the big windows.
         - We can use windows for [1h,1h] and [24h,24h] and sink to database for 30d history (1h and 24h res)
+### Gio-R
+- [security] threat modeling
+- [pipeline] continue trials of Terraform: add pubsub, add list service
+- [code] modify aircraft_list to use json string instead of json file as credentials
 
 # 4th May
 ### Al:
@@ -449,6 +479,9 @@ This page documents and timelines all the work done by the team on the project.
 - Defined how to store all the data in firestore.
 - Started working on 30d history enpoint that queries firebase to return the 1h and 1d values to user.
 - Implemented most of it, missing iterating over returned documents and forming the json.
+### Gio-R
+- [pipeline] try to deploy Flink on cloud run, found it is no good
+- [pipeline, infrastructure] set up kubernetes
 
 # 5th May
 ### Al, Grik:
@@ -457,6 +490,9 @@ This page documents and timelines all the work done by the team on the project.
 - Added Dockerfile for 30d history go service.
 - Started implementing realtime history (1h,6h,24h) using firestore realtime updates.
 - Changed how realtime history is stored in firestore to use different docuements to improve performance on the go side.
+### Gio-R
+- [pipeline, infrastructure] set up kubernetes
+- [pipeline, infrastructure] set up flink on kubernetes (no ha, session mode)
 
 # 6th May
 ### General:
@@ -468,6 +504,8 @@ This page documents and timelines all the work done by the team on the project.
 - Completed airspace daily history and tested over a live firestore instance.
 - Changed aircraft list to use firestore instead of pubsub as the source of data.
 - Started working on history back facing service in go.
+### Gio-R
+- [pipeline, infrastructure] set up flink on kubernetes (no ha, application mode), change to cluster nodes for memory requirements reasons
 
 # 7th May
 ### Al, Grik:
@@ -478,6 +516,16 @@ This page documents and timelines all the work done by the team on the project.
   - Implemented cron job to write 1h sums to db every hour.
   - Started implementing database old value cleanup
   - Started implementing 1d sum writing to db each day.
+### Gio-R
+- [pipeline, infrastructure] refine flink on kubernetes config
+- [pipeline, infrastructure] add all services developed till now to terraform config
+- [pipeline] make terraform apply run always in workflow
+- [security:infrastructure] check tf state encryption (being on Google Storage, it is automatically basically encrypted)
+
+# 8th May
+### Gio-R
+- [infrastructure] look at monitoring and logging
+- [monitoring] start creating monitoring dashboards
 
 # 9th May
 ### Al, Grik:
@@ -489,6 +537,8 @@ This page documents and timelines all the work done by the team on the project.
   - Tested and fixed various bugs and did code cleanup.
 - Looked at websocket libraries options for Go.
 - Discussed how to best thread the go aircraft position service.
+### Gio-R
+- [monitoring] create monitoring dashboards
 
 # xxth May
 ### General:
