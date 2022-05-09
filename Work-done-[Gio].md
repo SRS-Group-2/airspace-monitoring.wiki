@@ -81,7 +81,6 @@
 - [pipeline] try to deploy Flink on cloud run, found it is no good
 - [pipeline, infrastructure] set up kubernetes
 
-
 05/05/2022
 - [pipeline, infrastructure] set up kubernetes
 - [pipeline, infrastructure] set up flink on kubernetes (no ha, session mode)
