@@ -97,6 +97,10 @@
 
 08/05/2022
 - [infrastructure] look at monitoring and logging
+- [monitoring] start creating monitoring dashboards
+
+09/05/2022
+- [monitoring] create monitoring dashboards
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
