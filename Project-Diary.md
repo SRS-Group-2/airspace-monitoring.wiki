@@ -555,6 +555,12 @@ This page documents and timelines all the work done by the team on the project.
 ### Gio-R
 - [monitoring] create monitoring dashboards
 
+# 10th May
+### Al, Grik:
+- Started implementing aircraft position
+- Spent time investigating best way to implement a pubsub model in go
+- Looked into possible ready made solutions 
+
 # xxth May
 ### General:
 ### Al:
