@@ -101,6 +101,9 @@
 09/05/2022
 - [monitoring] create monitoring dashboards
 
+10/05/2022
+- [monitoring] explore Gatling as load test tool
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
