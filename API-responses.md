@@ -83,8 +83,8 @@
 ```json=
 {
 	"icao24":"93hf83",
-  	"lat":"Cessna",
-  	"lon":"150G",
+  	"lat":"46.5",
+  	"lon":"78.9",
   	"timestamp: 12094759
 }
 ```
