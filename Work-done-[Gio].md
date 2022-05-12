@@ -110,7 +110,8 @@
 - [security] improve threat modeling
 
 12/05/2022
-- [code] refine basic UI
+- [code] complete basic UI (requires testing)
+- [code] update vulnerable go dependencies
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
