@@ -105,6 +105,10 @@
 - [monitoring] explore Gatling as load test tool, define some load tests with it
 - help Enri with debugging api gateway
 
+11/05/2022
+- [code] refactor basic UI, create web server in Go
+- [security] improve threat modeling
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
