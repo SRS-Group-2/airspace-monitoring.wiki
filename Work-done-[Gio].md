@@ -109,6 +109,9 @@
 - [code] refactor basic UI, create web server in Go
 - [security] improve threat modeling
 
+12/05/2022
+- [code] refine basic UI
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
