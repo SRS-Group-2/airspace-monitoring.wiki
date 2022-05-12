@@ -561,6 +561,32 @@ This page documents and timelines all the work done by the team on the project.
 - Spent time investigating best way to implement a pubsub model in go
 - Looked into possible ready made solutions 
 
+# 11th May
+### Al, Grik:
+- Made considerable progress implementing aircraft positions service
+  - Implemented pubsub listener
+  - Implemented websocket writer
+  - Implemented central hub to handle listener creation and management
+
+# 12th May
+### Al, Grik, Gio-R:
+- Made more progress implementing aircraft positions service:
+  - Implemented cache to save last arrived value for newly registered clients so they don't have to wait for next update.
+  - Implemented pubsub timeout
+  - Created client structure and functions
+  - Created timeout structure and functions
+  - Made listener timeout after 30 seconds of no messages received.
+  - Added a way to stop the timer if the listener stops for other reasons.
+  - Added a read loop for the ws.
+  - What is still missing:
+    - Refactor WS writer
+    - Stop both ws writer and reader if the other stops
+    - Stop both ws writer and reader if pubsub listener stops
+### AL:
+- Wrote down updated document with the firestore data schema that is used by the various services.
+- Wrote down the schema of the json responses of all the services.
+
+
 # xxth May
 ### General:
 ### Al:
