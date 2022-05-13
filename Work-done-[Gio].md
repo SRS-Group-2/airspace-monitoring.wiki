@@ -115,6 +115,7 @@
 
 13/05/2022
 - [code, pipeline, infrastructure] change how authentication of the services works
+- [code] correct websocket in ui
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
