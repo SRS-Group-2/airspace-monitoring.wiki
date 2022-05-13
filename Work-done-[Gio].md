@@ -113,6 +113,9 @@
 - [code] complete basic UI (requires testing)
 - [code] update vulnerable go dependencies
 
+13/05/2022
+- [code, pipeline, infrastructure] change how authentication of the services works
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
