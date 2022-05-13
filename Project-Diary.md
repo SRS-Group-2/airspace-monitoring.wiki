@@ -586,6 +586,30 @@ This page documents and timelines all the work done by the team on the project.
 - Wrote down updated document with the firestore data schema that is used by the various services.
 - Wrote down the schema of the json responses of all the services.
 
+# 13th May
+### Al, Grik:
+- Completed implementation work for aircraft position service:
+  - Hopefully handle all failure possibilities:
+	- Pubsub error
+	- Pubsub timeout
+	- WS reader error
+	- WS reader close msg
+	- WS writer error
+  - Separated locks for listener:
+	- one lock for cache
+	- one lock for client list
+  - Moved WS writer to own goroutine and
+  - Implemented context for:
+	- client goroutines
+	- listener
+	- timer
+  - Implemented sending WS close message in case of server error
+  - Code cleanup and function reordering
+  - Added dockerfile
+  - Things still to do:
+    - Testing using pubsub emulator
+    - Likely debug
+    - Find a way to test client side
 
 # xxth May
 ### General:
