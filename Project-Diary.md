@@ -624,6 +624,7 @@ This page documents and timelines all the work done by the team on the project.
   - A new connection will currently not show results until the new position arrives, 15s of potential delay.
     - Need to use uuids to create unique names for the subs to avoid conflict between consecutive connections.
     - Need to find a way to get older messages on a new subscription.
+    - Need to test with concurrent ws clients for different and same icaos
 
 # xxth May
 ### General:
