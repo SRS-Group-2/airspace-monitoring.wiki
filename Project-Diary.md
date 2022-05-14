@@ -611,6 +611,20 @@ This page documents and timelines all the work done by the team on the project.
     - Likely debug
     - Find a way to test client side
 
+# 14th May
+### Al, Grik:
+- Did testing and debugging for positions service:
+  - Set up the local pubsub emulator
+  - Set up a way to test websockt connections
+  - Spent time solving various bugs and problems.
+  - Had to close the subscriptions otherwise successive ones would fail to create the sub.
+  - Had to fix the filter syntax.
+  - Tested the whole thing on a true pubsub project and it worked better there as it actually gave errors on the filter.
+  - If a sub is closing and another client wants to open a new one it will currently crash.
+  - A new connection will currently not show results until the new position arrives, 15s of potential delay.
+    - Need to use uuids to create unique names for the subs to avoid conflict between consecutive connections.
+    - Need to find a way to get older messages on a new subscription.
+
 # xxth May
 ### General:
 ### Al:
