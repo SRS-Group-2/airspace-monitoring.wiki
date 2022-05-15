@@ -117,6 +117,9 @@
 - [code, pipeline, infrastructure] change how authentication of the services works
 - [code] correct websocket in ui
 
+14/05/2022
+- [infrastructure] try to fix permissions for kubernetes services
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
