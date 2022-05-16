@@ -120,6 +120,12 @@
 14/05/2022
 - [infrastructure] try to fix permissions for kubernetes services
 
+15/05/2022
+- [infrastructure] try to fix permissions for kubernetes services, noticed errors in flink application 
+
+16/05/2022
+- [infrastructure] help Enri with api gateway terraform definition
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
