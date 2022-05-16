@@ -626,6 +626,48 @@ This page documents and timelines all the work done by the team on the project.
     - Need to find a way to get older messages on a new subscription.
     - Need to test with concurrent ws clients for different and same icaos
 
+# 16th May
+### Al, Grik:
+- Worked on aircraft positions:
+  - Implemented uuids for pubsub sub ids to avoid conflicting sub names
+  - Implemented uuids for ws clients to be able to clearly distinguish them
+  - Investigated pubsub retention policy to try get older messages but no luck:
+    - A sub can't access messages published before the creation of the sub.
+    - We need to filter the sub by only the icaos that interest us or we pay for 400 messages when we need 2.
+    - You can't change the sub filter once the sub is created.
+    - So we need to create a new sub for each icao.
+    - But a new sub can't see older messages so user ends up waiting for up to 15 seconds for the update.
+    - Changing this requires paying some cost somewhere so we are shelving this for now.
+  - Fixed broken dockerfile building
+  - Tested positions service using multiple concurrent clients, both with same icao and different icaos.
+    - All cases resulted in correct behaviour.
+  - Completed aircraft positions service and pushed to develop branch.
+- Went to aircraft info to profile it for performance:
+  - Big memory leak problem:
+    - Each request would add memory which would not be freed. A few seconds of stress test requests put memory usage to 5GB
+    - Determined that the leak was caused by bvinc/go-sqlite-lite, the sqlite3 go driver library we were using.
+  - Big performance problem:
+    - While requests with an invalid icao would be handled at 100000 Requests/s
+    - Requests to present icaos would work at sub 50 Requests/s
+    - Requests to valid but absent icaos would work at sub 30 R/s
+  
+  - Decided to move to bvinc/go-sqlite-lite for the driver.
+    - It doesn't follow the database/sql interface and instead tries to follow sqlite3 concepts more closely for improved performance.
+    - It doesn't do anything fancy like connection pooling, which was flawed in the database/sql implementation.
+    - Is reported to be more performant than bvinc/go-sqlite-lite
+    - Hopefully wouldn't suffer the same memory leak bug.
+    - Switching solved the memory leak and somewhat improved the performance but still abysmal.
+    - Now safely under 150MB at all times, usually around 50MB or lower (basically size of the db in memory)
+  - Changed the sqlite access mode to Read Only and Immutable so that it would not use locks for concurrent requests.
+  - Implemented connection pooling of 25 concurrent connections using prepared statements.
+  - Still performance wasn't solved:
+    - Good icao was now at 4000 R/s and a missing icao would do 50 R/s. Some icaos would do 80 R/s.
+    - Concluded that sqlite3 was doing a linear search instead of using a balanced tree.
+    - Realized that the database importing from csv didn't automatically index any of the columns as initially assumed.
+  - Removed duplicated icaos in the csv and recreated the database with a unique index for icao24s.
+  - Performance increased to ~90000 R/s across all cases.
+  - Decided against using a cache of any kind since it would increase memory usage and current performance was deemed sufficient.
+
 # xxth May
 ### General:
 ### Al:
