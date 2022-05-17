@@ -125,6 +125,10 @@
 
 16/05/2022
 - [infrastructure] help Enri with api gateway terraform definition
+- [infrastructure] add position service
+
+17/05/2022
+- [infrastructure] add ui service, general testing
 
 Future plans:
 - [security:documentation] threat modeling and risk analysis
