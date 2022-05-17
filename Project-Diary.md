@@ -554,12 +554,17 @@ This page documents and timelines all the work done by the team on the project.
 - Discussed how to best thread the go aircraft position service.
 ### Gio-R
 - [monitoring] create monitoring dashboards
+### Nico
+- Managed to realize 5m aggregation for co2 and km buckets.
 
 # 10th May
 ### Al, Grik:
 - Started implementing aircraft position
 - Spent time investigating best way to implement a pubsub model in go
-- Looked into possible ready made solutions 
+- Looked into possible ready made solutions
+### Nico:
+- Added a real value for calculate the co2 consumption in italian sky:
+  - This value is based on the average co2 consumption of a Boeing 747 (90 kg per hour)
 
 # 11th May
 ### Al, Grik:
@@ -585,6 +590,9 @@ This page documents and timelines all the work done by the team on the project.
 ### AL:
 - Wrote down updated document with the firestore data schema that is used by the various services.
 - Wrote down the schema of the json responses of all the services.
+### Nico:
+- Changed json structures to make it coherent with other software features.
+- Changed value type from Double to Int.
 
 # 13th May
 ### Al, Grik:
@@ -667,6 +675,11 @@ This page documents and timelines all the work done by the team on the project.
   - Removed duplicated icaos in the csv and recreated the database with a unique index for icao24s.
   - Performance increased to ~90000 R/s across all cases.
   - Decided against using a cache of any kind since it would increase memory usage and current performance was deemed sufficient.
+
+### Nico:
+- Added a flink logger, in particular every reading or writing action is logged.
+- Added a pattern singleton strategy to manage the Firestore Instance concurrently.
+- Improved code indentation according to the Scala documentation.
 
 # xxth May
 ### General:
