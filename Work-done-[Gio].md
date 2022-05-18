@@ -130,6 +130,9 @@
 17/05/2022
 - [infrastructure] add ui service, general testing
 
+18/05/2022
+- [infrastructure] fix node assignment based on memory on kubernetes
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
