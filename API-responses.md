@@ -54,7 +54,7 @@
 {
     "from":"2022-04-20-13",
     "to":"2022-05-20-15",
-    "resolution":"day",
+    "resolution":"hour",
     "history":{
 	    "2022-05-09-14":{
 	    	"CO2t":103, 
