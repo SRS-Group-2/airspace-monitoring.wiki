@@ -681,6 +681,35 @@ This page documents and timelines all the work done by the team on the project.
 - Added a pattern singleton strategy to manage the Firestore Instance concurrently.
 - Improved code indentation according to the Scala documentation.
 
+# 20th May
+### General:
+- Meeting on teams:
+  - Discussed what is left to be done:
+    - Complete API gateway integration
+    - Complete adding logging to all services
+    - Improve icao24 check against database injection
+    - Complete web app (to work correctly on all services)
+    - Improve look and usability of web app
+    - Implement unit testing for flink
+    - Perform load testing 
+    - Perform some stress testing
+    - Do costs analysis
+    - Do scalability analysis
+    - Do reliability analysis
+    - Create presentation
+  - Al + Grik: complete logging and fixes for go services.
+  - Nico + enri + Grik: work on web app.
+  - Nico + enri: implement unit testing for flink.
+  - Gio-R: finalize deploy pipeline
+  - Al+Gio-R: test deployment on different user and perform load testing, consider stress testing (costs limitations) etc.
+### Al & Grik:
+  - Implemented better icao24 check in aircraft info and positions.
+  - Implemented logs in aircraft list
+  - Implemented logs in 30d history
+  - Implemented logs in realtime history
+  - Implemented logs in history calculator
+  - Changed 30d history to also return the values used for the interval and the resolution.
+
 # xxth May
 ### General:
 ### Al:
