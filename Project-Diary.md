@@ -710,6 +710,14 @@ This page documents and timelines all the work done by the team on the project.
   - Implemented logs in history calculator
   - Changed 30d history to also return the values used for the interval and the resolution.
 
+# 20th May
+### Al & Grik:
+  - Solved conflicts between log changes and develop
+  - Tested code after conflict solve.
+  - Removed ADC env var check and instead always only use ADC as authorization
+  - Merged logs and icao check changes into develop.
+  - Removed all log related env vars to simplify deployment configuration.
+
 # xxth May
 ### General:
 ### Al:
