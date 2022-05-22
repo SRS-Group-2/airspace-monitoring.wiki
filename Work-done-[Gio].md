@@ -133,6 +133,20 @@
 18/05/2022
 - [infrastructure] fix node assignment based on memory on kubernetes
 
+19/05/2022
+- [infrastructure] testing to find why flink wasn't working
+
+20/05/2022
+- [infrastructure] found out google was removing my automatic role assignment for datastore access, fixed that by manually setting roles
+
+21/05/2022
+- [infrastructure] api gateway feature merge
+- [security] threat modeling
+
+22/05/2022
+- [infrastructure] system testing, fix websocket because of API Gateway lack of support, add log roles
+- [security] threat modeling
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
