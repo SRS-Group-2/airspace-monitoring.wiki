@@ -718,6 +718,14 @@ This page documents and timelines all the work done by the team on the project.
   - Merged logs and icao check changes into develop.
   - Removed all log related env vars to simplify deployment configuration.
 
+# 23th May
+### Al (with help from Gio-R):
+  - Set up terraform and everything needed to deploy on personal gcloud.
+  - Followed instructions to test deployment on a different cloud fro scratch.
+  - Diagnosed various bugs and issues with Gio-R that were encountered along the way.
+  - Managed to get the infrastructure up but there were still a couple of issues to fix.
+    - Airspace positions icao check was incorrect and was refusing valid icaos.
+
 # xxth May
 ### General:
 ### Al:
