@@ -147,6 +147,13 @@
 - [infrastructure] system testing, fix websocket because of API Gateway lack of support, add log roles
 - [security] threat modeling
 
+24/05/2022
+- [infrastructure] tests, 
+- [infrastructue, pipeline] substitute latest tag with last change commit hash
+
+25/05/2022
+- [pipeline] substitute latest tag with last change commit hash
+
 Future plans:
 - [security:documentation] threat modeling and risk analysis
 - [security:code] do more in depth tests of OWASP ZAP and SonarQube (test Maven scanner with Scala)
