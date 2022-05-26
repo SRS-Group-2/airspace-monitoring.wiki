@@ -726,6 +726,20 @@ This page documents and timelines all the work done by the team on the project.
   - Managed to get the infrastructure up but there were still a couple of issues to fix.
     - Airspace positions icao check was incorrect and was refusing valid icaos.
 
+# 24th May
+### Al (with help from the others):
+- Refactored aircraft positions code to use different files for each structure (client, pubsublistener, hub, timer)
+- Fixed incorrect Icao24 check in aircraft positions that was rejecting valid icaos.
+- Fixed a terraform issue that wasn't pulling the correct image for flink
+- Fixed a terraform API gateway configuration issue that was blocking access to static resources of web app.
+- Tested Web app interface with the others, found some issues and improvements to handle:
+  - Show selected icao in the aircraft list dropbox
+  - Don't use alert when the websocket is disconnected.
+  - Show sign of life when a request fails for some reason.
+  - Show some indicator that the websocket is listening for positions.
+  - Fix realtime history viewer to use timestamp instead of starttime.
+  - Fix 30d history viewer to access "history": field of the json response.
+
 # xxth May
 ### General:
 ### Al:
