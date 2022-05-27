@@ -740,6 +740,28 @@ This page documents and timelines all the work done by the team on the project.
   - Fix realtime history viewer to use timestamp instead of starttime.
   - Fix 30d history viewer to access "history": field of the json response.
 
+# 26th May
+### Al (with help from Gio-R and enri):
+- Tested changes to the web app.
+- Tested changes in terraform api enabling
+- Started learning how to use gatling to write load tests
+
+# 27th May
+### Al & Grik:
+- Wrote and tried some load testing scenarios using gatling:
+  - Aircraft list
+  - Aircraft list + Aircraft info
+  - Airspace realtime history
+- Had to fight a lot with gatling syntax, also having to recompile each time to check whether it actually worked (no intellisense).
+- Performed stress testing for aircraft list.
+- Performed stress testing for aircraft list locally after changing:
+  - Storing the list in bytes to avoid conversion on request time
+  - Avoid the conversion step inside the state.Write() call (shouldn't matter)
+- Found some issues with container scaling and fixed it.
+- Moved max container concurrency back to 100 by looking at stress testing results.
+- Gatling seems to incur in some issues with high volume of requests (400 concurrent).
+- Using hey (https://github.com/rakyll/hey) for stress testing seemed to work fine on the other had.
+
 # xxth May
 ### General:
 ### Al:
