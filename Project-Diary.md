@@ -762,6 +762,41 @@ This page documents and timelines all the work done by the team on the project.
 - Gatling seems to incur in some issues with high volume of requests (400 concurrent).
 - Using hey (https://github.com/rakyll/hey) for stress testing seemed to work fine on the other had.
 
+# 28th May
+### Al:
+- Local testing of gatling shows that it apparently runs out of virtual tcp ports causing errors and incorrect results.
+- Using Hey instead did not incur in the problem
+  - Hey local testing showed aircraft list able to sustain 500rps with 99% response time under 0.031 and average of 0.0023
+- Changed aircraft info to avoid converting string to []byte in request handler. Store the list directly as byte array.
+- Redeployed and tested on the deployed aircraft info using hey.
+- Discussed with Gio-R about ability to clean up some left over things from deployment.
+- Discussed with everyone about doing and keeping up a production deployment on one of our accounts and use that account only for the deployment hoping it would last.
+- Tried registering for the 300 dollars free trial but it requires credit card (prepaid not ok) and paypal option failed with unsepcified error. Gio-R also had the same issue.
+- Looked into perfKit to understand whether it was something useful to us, but it seems not at this stage since we already locked on the cloud provider.
+- Identified an issue when trying to update a single service in the deployment (Gio-R found solution and fixed it).
+- Continued with aircraft list and info stress tests to see whether they would start scaling:
+  - Info service does seem to start scaling under heavy load (14 instances of 15 max at certain points), but not reliably.
+  - List went to a max of 2 instances. It might be a problem of cpu utilization, very unreliably.
+  - The CPU utilization is low even under heavy load so something else is the bottleneck?
+  - Further local testing can see if bottleneck is app or something else.
+  - Alternative is that the second service is failing on startup but there aren't logs suggesting it.
+  - Testing without rate limiting requests to 500rpm got better response time results which makes no sense.
+    - 100 threads, 40 0000 requests:
+      - 10 seconds, 3670rps, 100% of requests < 0.779s response time, average of 0.026s.
+  - For some reason rate limiting requests to 1 per second per thread is taking more time?
+  - Perhaps because all the 500 requests happen at the exact same time so some are delayed, but still it doesn't make sense.
+  - Maybe the 500 concurrent were triggering the scaling which slowed overall performance due to instance creation in the background.
+- Talked with enri about cost estimation to model number of requests and accurately quantify resource usage for cloud run apps.
+  - Most important factors that influence the cost are total number of requests and the CPU time for single request.
+  - A service under constant 200rps 24/7 at 20ms per request would cost ~190$ a month. Those are very pessimistic numbers.
+    - Both 200rps and 20ms are higher than the model and cpu time actual values.
+  - Kubernetes on the other hand managed to cost more money today doing nothing than the could run services being stress tested.
+- Tried stress testing realtime history service as well but found that the backend cluster had actually failed at some point:
+  - No data was generated on the db for today
+  - Looking at the log showed errors about IP_SPACE_EXHAUSTED. 
+    - Gio-R had already encountered this before but measures should have been in place to avoid it so we don't know what went wrong yet.
+    - Spent time trying to destroy the deployment but it failed and had to be cleaned up manually.
+
 # xxth May
 ### General:
 ### Al:
