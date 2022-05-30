@@ -838,6 +838,7 @@ This page documents and timelines all the work done by the team on the project.
 - Nico changed flink code to survive exceptions when calling OpenSky.
 - Tested and iterated on the changes with Nico until the backend was able to survive without opensky.
 - Liaisoned with Enri and Nico for their cost analysis regarding Firestore data access patterns and other values.
+### Al & Grik:
 - Deployed front facing services on cloud for stress and load testing.
 - Tried helping Grik to get Gatling tests to work.
 - Grik managed to set up websocket load testing but there were still issues with the ws not closing, so the test never ending.
