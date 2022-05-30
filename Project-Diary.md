@@ -677,9 +677,20 @@ This page documents and timelines all the work done by the team on the project.
   - Decided against using a cache of any kind since it would increase memory usage and current performance was deemed sufficient.
 
 ### Nico:
-- Added a flink logger, in particular every reading or writing action is logged.
-- Added a pattern singleton strategy to manage the Firestore Instance concurrently.
-- Improved code indentation according to the Scala documentation.
+  - Added a flink logger, in particular every reading or writing action is logged.
+  - Added a pattern singleton strategy to manage the Firestore Instance concurrently.
+  - Improved code indentation according to the Scala documentation.
+
+# 17th May
+
+### Nico:
+  - Corrected icao attributes in the messages sent
+  - Corrected web UI behaviour in some situations.
+
+# 18th May
+
+### Nico:
+  - Corrected icao format in firestore database to make it coherent with json parsing.
 
 # 20th May
 ### General:
@@ -709,6 +720,9 @@ This page documents and timelines all the work done by the team on the project.
   - Implemented logs in realtime history
   - Implemented logs in history calculator
   - Changed 30d history to also return the values used for the interval and the resolution.
+### Nico & enri:
+  - Implemented web ui graphic interface through css.
+  - Corrected some behavioural problem in the web ui.
 
 # 21th May
 ### Al & Grik:
@@ -725,6 +739,9 @@ This page documents and timelines all the work done by the team on the project.
   - Diagnosed various bugs and issues with Gio-R that were encountered along the way.
   - Managed to get the infrastructure up but there were still a couple of issues to fix.
     - Airspace positions icao check was incorrect and was refusing valid icaos.
+### Nico & enri:
+  - Completed the web ui behaviour and added handling from problems in responses.
+
 
 # 24th May
 ### Al (with help from the others):
@@ -740,12 +757,18 @@ This page documents and timelines all the work done by the team on the project.
   - Fix realtime history viewer to use timestamp instead of starttime.
   - Fix 30d history viewer to access "history": field of the json response.
 
+#25th May
+### Nico & enri:
+  - Fixed all issues found on the web ui.
+
 # 26th May
 ### Al (with help from Gio-R and enri):
 - Tested changes to the web app.
 - Tested changes in terraform api enabling
 - Started learning how to use gatling to write load tests
-
+### Nico & enri : 
+  - Started implementing Unit Testing in flink
+  - Found some issues in scala versions for scalatest
 # 27th May
 ### Al & Grik:
 - Wrote and tried some load testing scenarios using gatling:
@@ -761,6 +784,10 @@ This page documents and timelines all the work done by the team on the project.
 - Moved max container concurrency back to 100 by looking at stress testing results.
 - Gatling seems to incur in some issues with high volume of requests (400 concurrent).
 - Using hey (https://github.com/rakyll/hey) for stress testing seemed to work fine on the other had.
+### Nico & enri:
+  - Kept working on the implementation of unit testing in flink.
+  - Found out how to implement scalatest in the Pom.xml
+  - Started working on the cost analysis
 
 # 28th May
 ### Al:
@@ -796,6 +823,10 @@ This page documents and timelines all the work done by the team on the project.
   - Looking at the log showed errors about IP_SPACE_EXHAUSTED. 
     - Gio-R had already encountered this before but measures should have been in place to avoid it so we don't know what went wrong yet.
     - Spent time trying to destroy the deployment but it failed and had to be cleaned up manually.
+### Nico & enri:
+  - Completed cost analysis schema, now it only needs to be adapted to all the cases.
+### Nico:
+  - Adapted flink source to be resilient to issues with OpenSkyApi
 
 # xxth May
 ### General:
