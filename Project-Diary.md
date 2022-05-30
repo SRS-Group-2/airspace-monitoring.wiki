@@ -784,10 +784,7 @@ This page documents and timelines all the work done by the team on the project.
 - Moved max container concurrency back to 100 by looking at stress testing results.
 - Gatling seems to incur in some issues with high volume of requests (400 concurrent).
 - Using hey (https://github.com/rakyll/hey) for stress testing seemed to work fine on the other had.
-### Nico & enri:
-  - Kept working on the implementation of unit testing in flink.
-  - Found out how to implement scalatest in the Pom.xml
-  - Started working on the cost analysis
+
 
 # 28th May
 ### Al:
@@ -824,9 +821,31 @@ This page documents and timelines all the work done by the team on the project.
     - Gio-R had already encountered this before but measures should have been in place to avoid it so we don't know what went wrong yet.
     - Spent time trying to destroy the deployment but it failed and had to be cleaned up manually.
 ### Nico & enri:
+  - Kept working on the implementation of unit testing in flink.
+  - Found out how to implement scalatest in the Pom.xml
+  - Started working on the cost analysis
+
+# 29th May
+### Al:
+- Looked into high kubernetes costs from the day before 
+- Found potential ways to reduce the costs a bit but ended up dicussing about hosting on premise.
+- Gio-R created a docker-compose for flink and history-calculator to run locally
+- Discussed with Gio-R about using single image registry and implementing automatic image publishing on github push.
+- Al tested running back end on spare machine.
+- Encountered and fixed various issues to start it.
+- Finally started it crashed with socket timeout.
+- Diagnosed the issue in various ways until we found that OpenSky API was responding after 60 seconds or giving bad gateway.
+- Nico changed flink code to survive exceptions when calling OpenSky.
+- Tested and iterated on the changes with Nico until the backend was able to survive without opensky.
+- Liaisoned with Enri and Nico for their cost analysis regarding Firestore data access patterns and other values.
+- Deployed front facing services on cloud for stress and load testing.
+- Tried helping Grik to get Gatling tests to work.
+- Grik managed to set up websocket load testing but there were still issues with the ws not closing, so the test never ending.
+### Nico & enri:
   - Completed cost analysis schema, now it only needs to be adapted to all the cases.
 ### Nico:
   - Adapted flink source to be resilient to issues with OpenSkyApi
+
 
 # xxth May
 ### General:
