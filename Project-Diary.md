@@ -847,6 +847,72 @@ This page documents and timelines all the work done by the team on the project.
 ### Nico:
   - Adapted flink source to be resilient to issues with OpenSkyApi
 
+# 30th May
+### General:
+- Meeting on teams:
+  - Discussed what is left to do:
+    - Complete loadtesting
+    - Complete costs analysis 
+    - complete stress testing
+    - Deploy app on main
+    - Start producing the presentations.
+  - Discussed what to bring to presentation and how to split things to talk about
+  - Focus on things that are important for the course, reliability, scalability, security, costs etc
+    - Nico: 
+      - Presentation of project objectives and architecture (requirements, expected load, architecture)
+      - Explain limitations of time and budget
+      - give overview of what every person did 
+      - Start explaining the backend
+      - Why flink
+      - Choices during flink implementation
+      - scalability of backend
+      - reliability of backend (fault resistent)
+      - Costs of backedn (flink is chunky)
+    - Al:
+      - Front facing services (using microservices rather than using monolithic application)
+      - Objectives of front facing services
+      - Language decision (use scala or something else?) (gin)
+      - Distroless images
+      - Aircraft info service
+      - Database embedded and considered alternatives
+      - Icao 24 check for database
+      - Immutability
+      - Positions service
+      - Considered alternatives to the architecture and why we choose this.
+      - Cloud Pub Sub and why
+      - Limitations of PB
+      - How wb are handled 
+      - listener for each icao
+      - icao check 
+      - Subscirptions uuid
+      - Handle gracefully error on ws read, ws write, pb err, pb timeout.
+      - Usage of readWrite locks to allow high concurrency while avoiding inconsistent state.
+      - scalability of positions 
+      - reliability of positions
+      - Logging
+      - Load testing
+      - stress testing
+    - Grik:
+      - The remaining services have to do with history and the aircraft list.
+      - Big query to compute history. Very good on paper. Low complexity of code, db does all the work.
+      - Testing big query bad perf
+      
+      (Al): Vabbè sono le 3:00 di notte, decidete poi voi se avete voglia o tempo di finire qui.
+       
+### Al, Grik:
+- Completed implementation of loadtesting:
+  - 2 new users per second using the app for 3 minutes, using all the available services. 250 concurrent active, 600 users in 5 minutes
+  - Performed testing, found 95% optimal results, mean result below 100ms
+  - Very few outlier errors (9 ws erros in 20k), some long resp times
+### Al
+- Continued monitoring local backend deployment for issues using logs.
+  - Identified issue with 5m data having timestamps that weren't aligned to 5 minutes (clock drift of flink probably)
+    - This created issues with the history calculator that would not be able to correctly pinpoint the documents later for subtraction operations.
+    - Notified Nico who immediately managed to find a solution and fix it (subtract with previous timestamp to see if difference if 5m, if not approximate based on whether the difference is higher or lower than 5)
+  - Identified potential issue with airplanes distance values (too high based on personal approximations)
+  - Waited 02 AM to observe whether daily value and db cleanup worked correctly at the end of the day.
+  - Identified an issue with database cleanup, old values were not deleted correctly.
+    - Found and fixed the bug that was using time.Time vals instead of string dates in database query.
 
 # xxth May
 ### General:
