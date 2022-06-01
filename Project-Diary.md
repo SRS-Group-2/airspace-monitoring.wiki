@@ -914,6 +914,69 @@ This page documents and timelines all the work done by the team on the project.
   - Identified an issue with database cleanup, old values were not deleted correctly.
     - Found and fixed the bug that was using time.Time vals instead of string dates in database query.
 
+# 31th May
+### Al:
+- Consulted with Nico about the incorrect distance calculation.
+- Nico found the issue and implemented a fix. 
+- Tested the fix and verified that the new values were realistic.
+- Deployed services on cloud for stress testing.
+### Al & Grik:
+- Identified all the endpoints to test (can't test ws due to most stress test tools not supporting them)
+- Researched best practices and tools for stress testing
+- Started performing stress testing using Hey on cloud deployed services:
+  - 100 threads, 60s, from cable connected 8 core 16 threads machine.
+- Results for most services where around 4000rps and with 3-12 replicated instances on cloud side. 
+- Recorded result data for each endpoint using the same test parameters.
+- Monitoring resource usage on test source machine we found that the uplink bandwidth was being a bottleneck (10MBps)
+- Increasing the number of threads would only increase the latency due to more requests waiting for bandwidth.
+- enpoints/positions/url showed higher latency and around 100 504 response errors. Highest latency was 15s.
+  - Looking into the issue it appears that the gateway was not able to find the service instance for those cases for some reason.
+  - This was highly repetable for only that endpoint, all other endpoint never showed this problem even with multiple tests.
+  - Bandwidth consumption was very low for /url endpoint, and the code serving it is extremely simple. 
+  - Tested the endpoint locally with impeccable performance and 0 errors.
+  - We looked into potential configuration differences of the endpoint but found nothing.
+  - We have no idea what the issue might be.
+- Surprisingly monthly history performed exceptionally well considering it requires access to the db for each request.
+- We looked into cloud based solutions to workaround the bandwidth limitation (all other group members have laptops and no cabled connection).
+- Basically all of them require credit card registration and cost money or have too low loads offering for free tier.
+- Gatling has enterprise trial for 2 weeks. Still have to see if it asks for credit card.
+- Found that with Hey, if one request was stalling, the thread would stall and overall rps would drop.
+### Al:
+- Performed stress test with Hey at the same time as Gio-R to see whether the services would be able to hold (approx) double the load.
+  - Both bandwidth were saturated and and the rps remained as high as tests from a single machine. 
+  - So services seem to be able to scale much more than bandwidth.
+  - Later asked another friend with 20MB in up and we managed to get 12000 cumulative requests per second.
+- Looked for hey alternatives. Found wrk cited in various places by other developers.
+  - wrk needs to be compiled and is linux only.
+  - Used windows subsistem for linux to compile it (took 30m)
+  - With wrk you can define the number of connection each thread handles, if one connection is stalling the thread continues to work on all the other ones.
+  - Ran wrk on aircraft list with slightly better results than hey, but still bandwidth limited.
+  - Ran wrk on enpoints/position/url. Same errors but overall better rps (800->2800)
+- Consulted with Gio-R about finally pushing everything onto main.
+- Did the PR and found that apparently logging also needs to have parameters validated.
+- Ignored the problem for now to see if everything else worked correctly and it did.
+
+# 1st June
+### Al:
+- Tried creating a docker-compose for front facing services to more easily test them locally.
+  - Docker compose was getting stuck on attaching to the running containers, but they are distroless s they don't have a shell.
+  - After some struggling finally gave up and started all the services manually.
+- Used wrk to test all the services locally:
+  - info, realtime history and endpoints/url were exceptional being around 100 000rps
+  - list was a bit slower at 65 000 rps, likely due to the bigger message to send.
+  - web UI was at 6k rps, we hypothesize due to the size of the data and the fact that it is serving files from the fs.
+  - monthly history was predictably the slowest at 2k rps.
+    - This is expected since it needs to query the db with each request, read the db data and re elaborate it for the user.
+- Spend time trying to get gatling to work testing the websockets.
+  - When it finally worked it registered that no messages were received
+  - Dubiously assumed it to be ok since manual testing shows that it actually receives the messages but only after a few seconds.
+  - Gatling is sadly unable to work at highloads (500rps) even on a local environment, the connections are simply refused outright.
+  - Tested up to 200rps and it worked fine.
+  - We don't have any tool to test this well. 
+  - Only solution would be to develop our own tool and hope we don't mess up.
+  - Time budget will not allow it.
+  - As it is we are unable to stress test the websocket endpoint past 200rps. We have no reason to suspect issues but testing would be much better.
+
 # xxth May
 ### General:
 ### Al:
