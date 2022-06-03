@@ -977,6 +977,27 @@ This page documents and timelines all the work done by the team on the project.
   - Time budget will not allow it.
   - As it is we are unable to stress test the websocket endpoint past 200rps. We have no reason to suspect issues but testing would be much better.
 
+# 2nd June 
+### Al:
+- Started deployment of app from github to start producing history values and watch for any issues.
+- Used image of architecture from Gio-R on excalidraw to make high res image of architecture, (small refinements).
+- Added image to repo readme.
+- Changed number of minimal service instance from 0 to 1 to provide a more responsive experience to new users.
+## Al & Grik:
+- Started working together on presentation to split what to talk about each.
+- Already started working on the slides. 
+
+# 3rd June
+### General:
+- Meeting on teams:
+  - Shared planned topics for each person and discussed how to optimize the presentation to avoid splitting talking too much.
+  - Did a small preview for each person for the presentation. 
+  - Discussed which topics to leave as additional slides, what to add or remove etc.
+- Gio-R identified an issue with 30d-history 1d-bucked values recording hourly vals instead of daily vals.
+- Al found and fixed the bug in the code.
+## Al & Grik:
+- Continued work on slides and presentation.
+
 # xxth May
 ### General:
 ### Al:
