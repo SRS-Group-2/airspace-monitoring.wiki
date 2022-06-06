@@ -3,6 +3,8 @@ This document is a recording of the work and decisions taken during the developm
 
 Not everything was recorded due to simply there being too many things and some group members used it more than others, but it should still offer a good timeline overview of all the progress and work done on the project.
 
+Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-Diary
+
 # 11th April
 ### General:
 - Finalized group participants.
