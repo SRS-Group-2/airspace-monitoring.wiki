@@ -567,6 +567,9 @@ Not everything was recorded due to simply there being too many things and some g
 ### Nico:
 - Added a real value for calculate the co2 consumption in italian sky:
   - This value is based on the average co2 consumption of a Boeing 747 (90 kg per hour)
+### Gio-R:
+- [monitoring] explore Gatling as load test tool, define some load tests with it
+- help Enri with debugging api gateway
 
 # 11th May
 ### Al, Grik:
@@ -574,6 +577,9 @@ Not everything was recorded due to simply there being too many things and some g
   - Implemented pubsub listener
   - Implemented websocket writer
   - Implemented central hub to handle listener creation and management
+### Gio-R:
+- [code] refactor basic UI, create web server in Go
+- [security] improve threat modeling
 
 # 12th May
 ### Al, Grik, Gio-R:
@@ -595,6 +601,9 @@ Not everything was recorded due to simply there being too many things and some g
 ### Nico:
 - Changed json structures to make it coherent with other software features.
 - Changed value type from Double to Int.
+### Gio-R:
+- [code] complete basic UI (requires testing)
+- [code] update vulnerable go dependencies
 
 # 13th May
 ### Al, Grik:
@@ -620,6 +629,9 @@ Not everything was recorded due to simply there being too many things and some g
     - Testing using pubsub emulator
     - Likely debug
     - Find a way to test client side
+### Gio-R:
+- [code, pipeline, infrastructure] change how authentication of the services works
+- [code] correct websocket in ui
 
 # 14th May
 ### Al, Grik:
@@ -635,6 +647,12 @@ Not everything was recorded due to simply there being too many things and some g
     - Need to use uuids to create unique names for the subs to avoid conflict between consecutive connections.
     - Need to find a way to get older messages on a new subscription.
     - Need to test with concurrent ws clients for different and same icaos
+### Gio-R:
+- [infrastructure] try to fix permissions for kubernetes services
+
+# 15th May
+### Gio-R:
+- [infrastructure] try to fix permissions for kubernetes services, noticed errors in flink application 
 
 # 16th May
 ### Al, Grik:
@@ -682,17 +700,28 @@ Not everything was recorded due to simply there being too many things and some g
   - Added a flink logger, in particular every reading or writing action is logged.
   - Added a pattern singleton strategy to manage the Firestore Instance concurrently.
   - Improved code indentation according to the Scala documentation.
+### Gio-R:
+- [infrastructure] help Enri with api gateway terraform definition
+- [infrastructure] add position service to Terraform
 
 # 17th May
 
 ### Nico:
   - Corrected icao attributes in the messages sent
   - Corrected web UI behaviour in some situations.
+### Gio-R:
+- [infrastructure] add ui service, general testing
 
 # 18th May
 
 ### Nico:
   - Corrected icao format in firestore database to make it coherent with json parsing.
+### Gio-R:
+- [infrastructure] fix node assignment based on memory on kubernetes
+
+# 19th May
+### Gio-R:
+- [infrastructure] testing to find why flink isn't working
 
 # 20th May
 ### General:
@@ -725,6 +754,8 @@ Not everything was recorded due to simply there being too many things and some g
 ### Nico & enri:
   - Implemented web ui graphic interface through css.
   - Corrected some behavioural problem in the web ui.
+### Gio-R:
+- [infrastructure] found out google was removing my automatic role assignment for datastore access, fixed that by manually setting roles
 
 # 21th May
 ### Al & Grik:
@@ -733,6 +764,14 @@ Not everything was recorded due to simply there being too many things and some g
   - Removed ADC env var check and instead always only use ADC as authorization
   - Merged logs and icao check changes into develop.
   - Removed all log related env vars to simplify deployment configuration.
+### Gio-R:
+- [infrastructure] api gateway feature merge
+- [security] threat modeling
+
+# 22th May
+### Gio-R:
+- [infrastructure] system testing, fix websocket because of API Gateway lack of support, add log roles
+- [security] threat modeling
 
 # 23th May
 ### Al (with help from Gio-R):
@@ -758,10 +797,16 @@ Not everything was recorded due to simply there being too many things and some g
   - Show some indicator that the websocket is listening for positions.
   - Fix realtime history viewer to use timestamp instead of starttime.
   - Fix 30d history viewer to access "history": field of the json response.
+### Gio-R:
+- [infrastructure] tests,
+- [infrastructue, pipeline] substitute latest tag when building Docker images with last change commit hash
+- remove OpenSky API tests when building Flink images
 
 #25th May
 ### Nico & enri:
   - Fixed all issues found on the web ui.
+### Gio-R:
+- [infrastructue, pipeline] substitute latest tag when building Docker images with last change commit hash
 
 # 26th May
 ### Al (with help from Gio-R and enri):
@@ -771,6 +816,7 @@ Not everything was recorded due to simply there being too many things and some g
 ### Nico & enri : 
   - Started implementing Unit Testing in flink
   - Found some issues in scala versions for scalatest
+
 # 27th May
 ### Al & Grik:
 - Wrote and tried some load testing scenarios using gatling:
@@ -848,6 +894,9 @@ Not everything was recorded due to simply there being too many things and some g
   - Completed cost analysis schema, now it only needs to be adapted to all the cases.
 ### Nico:
   - Adapted flink source to be resilient to issues with OpenSkyApi
+### Gio-R:
+- make GitHub workflows more configurable
+- finish workflow hardening, set up Workload Identity Federation
 
 # 30th May
 ### General:
@@ -915,6 +964,8 @@ Not everything was recorded due to simply there being too many things and some g
   - Waited 02 AM to observe whether daily value and db cleanup worked correctly at the end of the day.
   - Identified an issue with database cleanup, old values were not deleted correctly.
     - Found and fixed the bug that was using time.Time vals instead of string dates in database query.
+### Gio-R:
+- Change to when container analysis is run
 
 # 31th May
 ### Al:
@@ -957,6 +1008,8 @@ Not everything was recorded due to simply there being too many things and some g
 - Consulted with Gio-R about finally pushing everything onto main.
 - Did the PR and found that apparently logging also needs to have parameters validated.
 - Ignored the problem for now to see if everything else worked correctly and it did.
+### Gio-R and Nico:
+- set up project to accept continuous deployment
 
 # 1st June
 ### Al:
