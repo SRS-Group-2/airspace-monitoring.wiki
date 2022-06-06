@@ -1012,6 +1012,8 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
 - Ignored the problem for now to see if everything else worked correctly and it did.
 ### Gio-R and Nico:
 - set up project to accept continuous deployment
+### Nico:
+- Fixed the problem in the distance and co2 calculation
 
 # 1st June
 ### Al:
@@ -1033,6 +1035,8 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
   - Only solution would be to develop our own tool and hope we don't mess up.
   - Time budget will not allow it.
   - As it is we are unable to stress test the websocket endpoint past 200rps. We have no reason to suspect issues but testing would be much better.
+### Nico & enri:
+  - Completed the cost analysis
 
 # 2nd June 
 ### Al:
