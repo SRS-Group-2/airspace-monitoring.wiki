@@ -1,5 +1,7 @@
 # Project Diary
-This page documents and timelines all the work done by the team on the project.
+This document is a recording of the work and decisions taken during the development of the project.
+
+Not everything was recorded due to simply there being too many things and some group members used it more than others, but it should still offer a good timeline overview of all the progress and work done on the project.
 
 # 11th April
 ### General:
