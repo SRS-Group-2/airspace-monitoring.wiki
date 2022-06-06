@@ -148,7 +148,7 @@
 - [security] threat modeling
 
 24/05/2022
-- [infrastructure] tests, 
+- [infrastructure] tests,
 - [infrastructue, pipeline] substitute latest tag with last change commit hash
 
 25/05/2022
