@@ -257,7 +257,7 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
 - [code] implement basic Flink job reading from OpenSky API
 
 # 26th April
-### nico:
+### nico & enri:
 - Unified source message in flink component.
 - Looked for more information about how to link Flink with Google Pub/Sub:
     - Found out that it is possibile to use PubSubSink, already implemented in Flink.
@@ -293,8 +293,8 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
 - Decided to try Cloud mySQL offered by google:
     - Google hosted container running mysql server, everything managed by them.
     - Have to learn how to put data in and how to interact wit it form other containers or from local.
-### nico:
-- Added json serializer.
+### nico & enri:
+- Added json serializer.n
 - Investigated how to use pubsub as a sink for the flink pipeline.
 - Investigated and installed pubsub emulator on local machine for testing.
 - Made some trials with google pubsub emulator.
@@ -538,12 +538,14 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
 - [pipeline, infrastructure] add all services developed till now to terraform config
 - [pipeline] make terraform apply run always in workflow
 - [security:infrastructure] check tf state encryption (being on Google Storage, it is automatically basically encrypted)
-
+### enri
+- discussed api gateway, cloud endpoints, different solutions
+- discussion about logging
 # 8th May
 ### Gio-R
 - [infrastructure] look at monitoring and logging
 - [monitoring] start creating monitoring dashboards
-### Nico:
+### Nico & enri:
 - Started working on the window functions to realize the aggregation on the 5 minutes bucket.
 
 # 9th May
@@ -566,7 +568,7 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
 - Started implementing aircraft position
 - Spent time investigating best way to implement a pubsub model in go
 - Looked into possible ready made solutions
-### Nico:
+### Nico & enri:
 - Added a real value for calculate the co2 consumption in italian sky:
   - This value is based on the average co2 consumption of a Boeing 747 (90 kg per hour)
 ### Gio-R:
@@ -698,10 +700,11 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
   - Performance increased to ~90000 R/s across all cases.
   - Decided against using a cache of any kind since it would increase memory usage and current performance was deemed sufficient.
 
-### Nico:
+### Nico, enri:
   - Added a flink logger, in particular every reading or writing action is logged.
   - Added a pattern singleton strategy to manage the Firestore Instance concurrently.
   - Improved code indentation according to the Scala documentation.
+  - Worked on api gateway
 ### Gio-R:
 - [infrastructure] help Enri with api gateway terraform definition
 - [infrastructure] add position service to Terraform
@@ -807,6 +810,7 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
 #25th May
 ### Nico & enri:
   - Fixed all issues found on the web ui.
+  - Studied balancing solutions with gcp
 ### Gio-R:
 - [infrastructue, pipeline] substitute latest tag when building Docker images with last change commit hash
 
@@ -894,6 +898,7 @@ Online version: https://github.com/SRS-Group-2/airspace-monitoring/wiki/Project-
 - Grik managed to set up websocket load testing but there were still issues with the ws not closing, so the test never ending.
 ### Nico & enri:
   - Completed cost analysis schema, now it only needs to be adapted to all the cases.
+  - Searched examples of gcp cost calculation online
 ### Nico:
   - Adapted flink source to be resilient to issues with OpenSkyApi
 ### Gio-R:
